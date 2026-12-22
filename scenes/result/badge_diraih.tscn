@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/result/badge_diraih.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+
+[node name="BadgeDiraih" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Badge baru"
+
+[node name="Tengah" type="CenterContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Kotak" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Panggung" type="Control" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 260)
+layout_mode = 2
+
+[node name="Konfeti" type="Control" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Panggung"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Gambar" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Panggung"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -120.0
+offset_right = 160.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pil" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PilTeks" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Pil"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "✓ Diraih"
+
+[node name="Kategori" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelEyebrow"
+horizontal_alignment = 1
+
+[node name="Judul" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHeadline"
+horizontal_alignment = 1
+
+[node name="Deskripsi" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+horizontal_alignment = 1
+
+[node name="Kartu" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 16
+
+[node name="KartuA" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Kartu"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_type_variation = &"PanelAlt"
+
+[node name="Isi" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Kartu/KartuA"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="KetA" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Kartu/KartuA/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+horizontal_alignment = 1
+
+[node name="NilaiA" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Kartu/KartuA/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelName"
+horizontal_alignment = 1
+
+[node name="KartuB" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Kartu"]
+custom_minimum_size = Vector2(230, 0)
+layout_mode = 2
+theme_type_variation = &"PanelAlt"
+
+[node name="Isi" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Kartu/KartuB"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="KetB" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Kartu/KartuB/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+horizontal_alignment = 1
+
+[node name="NilaiB" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak/Kartu/KartuB/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelName"
+horizontal_alignment = 1
+
+[node name="Garis" type="HSeparator" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+
+[node name="Lanjut" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah/Kotak"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"ButtonOrange"
+text = "Lanjut"

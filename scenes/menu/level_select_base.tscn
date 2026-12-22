@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/glosarium_button.gd" id="99_glos"]
+[ext_resource type="Script" path="res://scenes/ui/esc_kembali.gd" id="98_esc"]
+
+[ext_resource type="Script" path="res://scenes/ui/scene_button.gd" id="1_btn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="Script" path="res://scenes/menu/level_select_role.gd" id="3_lsr"]
+
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_lsr")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Pilih level"
+show_score = false
+
+[node name="Margin" type="MarginContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 18
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="GridScroll" type="ScrollContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LevelGrid" type="GridContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/GridScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 4
+
+[node name="BottomRow" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box"]
+layout_mode = 2
+
+[node name="RoleBackButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/BottomRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "← Pilih peran"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/role_select.tscn"
+
+[node name="GlossaryButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/BottomRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+script = ExtResource("99_glos")
+
+[node name="EscKembali" type="Node" parent="."]
+script = ExtResource("98_esc")
+scene = "res://scenes/menu/role_select.tscn"

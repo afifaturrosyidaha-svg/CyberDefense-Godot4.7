@@ -1,0 +1,45 @@
+{
+	"min_correct": 1,
+	"ending_level": 10,
+	"unlock_all": false,
+	"streak_target_harian": 1,
+	"validator": {
+		"soal_per_level": 1,
+		"cek_peluang_tebak": false,
+		"batas_peluang": 0.055,
+		"frasa_terlarang": [
+			"semua benar",
+			"tidak ada yang benar",
+			"semua di atas",
+			"semua jawaban benar"
+		]
+	},
+	"role_ids": [
+		"t1",
+		"t2",
+		"ih",
+		"th"
+	],
+	"role_ids_v2": [
+		"de",
+		"ti",
+		"fr",
+		"sm"
+	],
+	"koin": {
+		"_catatan": "Koin untuk membeli avatar di Toko. Hanya kelulusan yang memberi koin; salah tidak mengurangi koin.",
+		"bonus_selamat_datang": 20,
+		"lulus_pertama": 15,
+		"bonus_tipe": {
+			"pilih": 0,
+			"putuskan": 3,
+			"urutkan": 3,
+			"pilih_banyak": 5
+		},
+		"bonus_percobaan_pertama": 5,
+		"ulang_level": 2,
+		"bonus_streak": 5,
+		"bonus_badge": 20,
+		"migrasi_per_level_lulus": 15
+	}
+}

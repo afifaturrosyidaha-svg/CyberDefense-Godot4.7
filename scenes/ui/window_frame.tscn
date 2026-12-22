@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/glosarium_button.gd" id="99_glos"]
+
+[ext_resource type="Script" path="res://scenes/ui/window_frame.gd" id="1_frame"]
+[ext_resource type="Texture2D" path="res://assets/images/bg.svg" id="2_bg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/header.tscn" id="3_header"]
+
+[sub_resource type="Animation" id="Animation_fadein"]
+resource_name = "fade_in"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_frame"]
+_data = {
+&"fade_in": SubResource("Animation_fadein")
+}
+
+[node name="WindowFrame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_frame")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="Layout" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Header" parent="Margin/Layout" instance=ExtResource("3_header")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Window" type="PanelContainer" parent="Margin/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PanelWindow"
+
+[node name="WindowBox" type="VBoxContainer" parent="Margin/Layout/Window"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TitleBar" type="PanelContainer" parent="Margin/Layout/Window/WindowBox"]
+layout_mode = 2
+theme_type_variation = &"PanelTitleBar"
+
+[node name="TitleRow" type="HBoxContainer" parent="Margin/Layout/Window/WindowBox/TitleBar"]
+layout_mode = 2
+
+[node name="Dots" type="HBoxContainer" parent="Margin/Layout/Window/WindowBox/TitleBar/TitleRow"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="DotRed" type="PanelContainer" parent="Margin/Layout/Window/WindowBox/TitleBar/TitleRow/Dots"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PanelDot"
+
+[node name="DotYellow" type="PanelContainer" parent="Margin/Layout/Window/WindowBox/TitleBar/TitleRow/Dots"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PanelDotY"
+
+[node name="DotGreen" type="PanelContainer" parent="Margin/Layout/Window/WindowBox/TitleBar/TitleRow/Dots"]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PanelDotG"
+
+[node name="WindowTitle" type="Label" parent="Margin/Layout/Window/WindowBox/TitleBar/TitleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelWindowTitle"
+text = "Cyber Defense: Game Detektif SOC"
+horizontal_alignment = 1
+
+[node name="Balance" type="Control" parent="Margin/Layout/Window/WindowBox/TitleBar/TitleRow"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+
+[node name="ProgressRow" type="MarginContainer" parent="Margin/Layout/Window/WindowBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 0
+
+[node name="Row" type="HBoxContainer" parent="Margin/Layout/Window/WindowBox/ProgressRow"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ProgressLabel" type="Label" parent="Margin/Layout/Window/WindowBox/ProgressRow/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelRows"
+text = "Alert 0 / 5   |   Benar: 0"
+
+[node name="ProgressBar" type="ProgressBar" parent="Margin/Layout/Window/WindowBox/ProgressRow/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 6)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 5.0
+show_percentage = false
+
+[node name="Content" type="MarginContainer" parent="Margin/Layout/Window/WindowBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_frame")
+}
+autoplay = "fade_in"
+
+[node name="GlossaryButton" type="Button" parent="Margin/Layout/Window/WindowBox/ProgressRow/Row"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+script = ExtResource("99_glos")

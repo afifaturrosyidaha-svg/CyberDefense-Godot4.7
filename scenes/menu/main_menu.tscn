@@ -1,0 +1,91 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="Script" path="res://scenes/menu/main_menu.gd" id="9_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/story_panel.tscn" id="3_story"]
+[ext_resource type="Script" path="res://scenes/ui/glosarium_button.gd" id="4_glos"]
+[ext_resource type="Script" path="res://scenes/ui/scene_button.gd" id="5_btn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/popup_game.tscn" id="6_popup"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_menu")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Menu utama"
+show_score = false
+show_streak = false
+
+[node name="StoryPanel" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content" instance=ExtResource("3_story")]
+unique_name_in_owner = true
+layout_mode = 2
+headline = "Cyber Defense: Tim SOC\n[i][color=#f97316]Satu alert, satu keputusan yang menentukan.[/color][/i]"
+story = "Selamat datang di SOC SM Entertainment. Pilih salah satu dari delapan peran di tim keamanan, mulai dari analis Tier 1 sampai SOC Manager, pelajari buktinya, lalu ambil keputusan seperti profesional sungguhan. Kak Haechan siap membimbingmu di setiap level."
+start_text = "Main"
+start_scene = "res://scenes/menu/role_select.tscn"
+
+[node name="RuangGantiButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel/Margin/Content/MentorColumn"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Dressing Room"
+script = ExtResource("5_btn")
+target_scene = "res://scenes/menu/ruang_ganti.tscn"
+
+[node name="TokoButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel/Margin/Content/MentorColumn"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Toko"
+script = ExtResource("5_btn")
+target_scene = "res://scenes/menu/toko.tscn"
+
+[node name="GlosariumButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel/Margin/Content/TextColumn/ButtonRow"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Glosarium"
+script = ExtResource("4_glos")
+
+[node name="BadgeButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel/Margin/Content/TextColumn/ButtonRow"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Badge"
+script = ExtResource("5_btn")
+target_scene = "res://scenes/menu/badge.tscn"
+
+[node name="PengaturanButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel/Margin/Content/TextColumn/ButtonRow"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Pengaturan"
+script = ExtResource("5_btn")
+target_scene = "res://scenes/menu/settings.tscn"
+
+[node name="KeluarButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel/Margin/Content/TextColumn/ButtonRow"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Keluar"
+
+[node name="Info" parent="." instance=ExtResource("6_popup")]
+
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel/Margin/Content/TextColumn/ButtonRow/KeluarButton" to="." method="_on_keluar_pressed"]

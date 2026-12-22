@@ -1,0 +1,369 @@
+{
+  "tipe_nama": {
+    "putuskan": "KEPUTUSAN + ALASAN",
+    "pilih": "PILIHAN GANDA",
+    "urutkan": "URUTKAN",
+    "pilih_banyak": "TANDAI LOG"
+  },
+  "tips": {
+    "putuskan": "Baca alert di sebelah kanan, pilih Eskalasi atau Tutup, lalu pilih alasannya. [color=#8d877d]Tekan 1-3 untuk memilih, Enter untuk mengirim.[/color]",
+    "pilih": "Baca bukti di sebelah kanan, pilih satu jawaban, lalu kirim. [color=#8d877d]Tekan 1-4 untuk memilih, Enter untuk mengirim.[/color]",
+    "urutkan": "Klik langkah sesuai urutan, dari yang pertama. [color=#8d877d]Tombol Ulangi mengosongkan urutan. Tombol 1-5 juga bisa dipakai.[/color]",
+    "pilih_banyak": "Tanyakan pada tiap baris: wajar atau tidak kalau hipotesisnya benar? [color=#8d877d]Soal benar hanya jika semua pilihanmu tepat. Enter untuk mengirim.[/color]"
+  },
+  "judul_blok": {
+    "putuskan": "detail log",
+    "pilih": "detail log",
+    "urutkan": "konteks",
+    "pilih_banyak": "hipotesis"
+  },
+  "umpan_benar": [
+    "Tepat sekali!",
+    "Bagus, analisismu rapi.",
+    "Betul. Perhatikan alasannya juga ya."
+  ],
+  "umpan_salah": [
+    "Belum tepat, yuk lihat kenapa.",
+    "Hampir. Cek lagi buktinya.",
+    "Tidak apa-apa, analis pun belajar dari alert yang salah."
+  ],
+  "umpan_setengah": "Keputusanmu benar, tetapi alasannya belum tepat. Di SOC, alasan sama pentingnya dengan keputusan.",
+  "hasil": {
+    "headline_lulus": "Level lulus!",
+    "headline_sempurna": "Level lulus!\n[i][color=#f97316]Sempurna.[/color][/i]",
+    "kak_lulus": "Kerja bagus. Baca lagi penjelasan soal yang salah supaya makin tajam.",
+    "kak_sempurna": "Sempurna. Kamu sudah berpikir seperti analis sungguhan.",
+    "level_baru": "[color=#f97316]Level 2 terbuka! Kamu siap untuk kasus yang lebih rumit.[/color]",
+    "ringkasan_soal": "Ringkasan soal",
+    "ringkasan_catatan": "(klik untuk membaca penjelasan Kak Haechan)",
+    "label_soal": "Soal %d · %s",
+    "label_penjelasan": "Soal %d.",
+    "tombol_ending": "Lihat ending",
+    "tombol_level_berikutnya": "Lanjut ke soal berikutnya",
+    "tombol_peran_lain": "Pilih peran lain",
+    "koin_judul": "[color=#f97316]+%d koin[/color] [img=18]res://assets/images/icon_koin.svg[/img]  (total: %d [img=18]res://assets/images/icon_koin.svg[/img])",
+    "koin_rincian": {
+      "lulus_pertama": "Lulus level",
+      "bonus_tipe": "Bonus jenis soal",
+      "bonus_percobaan_pertama": "Benar di percobaan pertama",
+      "ulang_level": "Mengulang level",
+      "bonus_streak": "Bonus streak harian",
+      "bonus_badge": "Badge baru"
+    }
+  },
+  "layar_soal": {
+    "pertanyaan_header": "PERTANYAAN %d DARI %d",
+    "tombol_lanjut_biasa": "Soal berikutnya  [Spasi]",
+    "tombol_lanjut_selesai": "Lihat hasil shift  [Spasi]",
+    "judul_kasus": "SOAL № %s · %s",
+    "database": "Database › %s",
+    "judul_log": "log · %d baris",
+    "apa_artinya": "Apa artinya?",
+    "seharusnya": "Seharusnya:",
+    "kunci_disembunyikan": "Jawabanmu belum tepat. Baca ulang bukti dengan teliti; penjelasan lengkap terbuka setelah kamu lulus level ini.",
+    "alasan_benar": "Alasan: %s",
+    "log_tepat": "✓ ◄ mencurigakan · tepat ditandai",
+    "log_salah": "✗ baris normal · salah ditandai",
+    "log_terlewat": "! ◄ mencurigakan · terlewat"
+  },
+  "bingkai": {
+    "koin": "Koin: %d",
+    "progres": "%s %d / %d   |   Benar: %d",
+    "nama_soal": "Soal"
+  },
+  "level_select": {
+    "selesai_skor": "SELESAI",
+    "terbuka": "TERBUKA",
+    "terkunci": "TERKUNCI",
+    "judul_pilih_level": "%s · Pilih level"
+  },
+  "briefing": {
+    "target": "Target: benar minimal %d dari %d soal. (%s)",
+    "istilah_kunci": "Istilah kunci",
+    "dari_mentor": "Briefing dari Kak Haechan.",
+    "judul_level": "%s · Level %d - %s"
+  },
+  "evidence": {
+    "judul_dashboard": "dashboard soc",
+    "tip_mentor": "// tip dari Kak Haechan: %s",
+    "info_baris": "▪ %d baris bukti dikembalikan",
+    "ditandai": "ditandai",
+    "ditandai_nilai": "%d baris",
+    "hipotesis_label": "HIPOTESIS",
+    "hipotesis_pemandu": "Kalau hipotesis ini benar, bukti apa yang akan muncul di log?"
+  },
+  "progres": {
+    "rusak": "Berkas progres tidak bisa dibaca, jadi disimpan sebagai cadangan dan permainan dimulai dari awal.",
+    "lebih_baru": "Progres berasal dari versi game yang lebih baru. Perbarui game agar progresmu tidak tertimpa."
+  },
+  "ending": {
+    "judul_ringkasan": "Ringkasan level",
+    "tombol_kembali_naskah": "Kembali ke naskah",
+    "baris_skor": "%s · Level %d · %s: [b]%s[/b]"
+  },
+  "ending_v2": {
+    "judul": "Semua Meja Terbuka",
+    "naskah": "[b]Kak Haechan:[/b] “Selamat! Kamu sudah jauh melangkah di meja-meja lanjutan SOC SM Entertaiment: merancang aturan deteksi sebagai Detection Engineer, membaca intelijen ancaman sebagai Threat Intel Analyst, mengamankan bukti sebagai analis forensik, dan mengelola tim sebagai SOC Manager.”\n\n[b]Kak Haechan:[/b] “Perhatikan polanya. Deteksi, intelijen, dan forensik membuat tim tahu apa yang harus dicari dan dibuktikan. SOC Manager memastikan semuanya berjalan, terukur, dan bisa dijelaskan kepada pimpinan. Tidak ada meja yang berdiri sendiri.”\n\n[b]Kak Haechan:[/b] “Meja-mejanya masih terbuka sampai level 20. Selesaikan sisanya, atau kembali kapan pun kamu ingin mengasah lagi.”"
+  },
+  "badge_diraih": {
+    "pil": "✓ Diraih · %s",
+    "kategori": "BADGE %s",
+    "kartu_badge": "BADGE DIRAIH",
+    "kartu_level": "LEVEL LULUS",
+    "nilai": "%d dari %d",
+    "tombol": "Lanjut",
+    "kategori_peran": "BADGE PERAN",
+    "kartu_level_peran": "LEVEL SELESAI",
+    "nilai_level_peran": "%d dari %d",
+    "kartu_jalur": "JALUR LULUS",
+    "nilai_jalur": "Semua level"
+  },
+  "streak": {
+    "chip": "%d hari streak",
+    "pesan_mulai": "Mulai lagi, santai. Progres levelmu tetap tersimpan.",
+    "pesan_lanjut": "Streakmu masih menyala. Selesaikan level hari ini agar tidak putus.",
+    "pesan_aman": "Mantap! Streak hari ini sudah aman.",
+    "hari": [
+      "Sen",
+      "Sel",
+      "Rab",
+      "Kam",
+      "Jum",
+      "Sab",
+      "Min"
+    ],
+    "target_judul": "Target hari ini",
+    "target_isi": "Selesaikan %d level",
+    "target_hitung": "%d / %d",
+    "info": "Streak-mu bertambah setelah kamu menyelesaikan %d level dalam sehari.",
+    "tutup": "Tutup"
+  },
+  "menu": {
+    "progres_dihapus": "Progres sudah dihapus.",
+    "reset": {
+      "jendela": "Reset Progres",
+      "eyebrow": "TINDAKAN PERMANEN",
+      "judul": "Hapus semua progres?",
+      "isi": "Semua level yang sudah lulus, koin, avatar yang dibeli, badge, dan streak akan dihapus, lalu kamu mulai lagi dari awal. Pengaturan tema dan volume tetap tersimpan. [color=#ff6b5b]Tindakan ini tidak bisa dibatalkan.[/color]",
+      "ok": "Ya, hapus",
+      "batal": "Batal"
+    },
+    "dihapus": {
+      "jendela": "Progres",
+      "eyebrow": "SELESAI",
+      "judul": "Progres dihapus",
+      "ok": "Oke"
+    },
+    "pesan_progres": {
+      "jendela": "Progres",
+      "eyebrow": "PESAN SISTEM",
+      "judul": "Perhatian soal progresmu",
+      "ok": "Mengerti"
+    }
+  },
+  "ruang_ganti": {
+    "status_pakai": "Ini avatar Kak Haechan yang sedang dipakai: %s",
+    "status_lihat": "Sedang melihat: %s. Tekan Pakai Avatar Ini untuk menggantinya.",
+    "hint_kosong": "Pilihan avatar lain belum tersedia.",
+    "tanda_kosong": "[+]"
+  },
+  "glosarium": {
+    "tombol": "Glosarium",
+    "di_level_ini": "● di level ini",
+    "jumlah": "%d istilah",
+    "keterangan_level": "  ·  ● = muncul di level yang sedang dimainkan",
+    "kosong": "Tidak ada istilah yang cocok."
+  },
+  "pengaturan": {
+    "label_musik": "Musik latar:  %d%%",
+    "label_sfx": "Efek suara (benar / salah):  %d%%",
+    "label_tema": "Tema tampilan",
+    "tema_terang": "Terang",
+    "tema_gelap": "Gelap"
+  },
+  "sumber": {
+    "t1": {
+      "db": "siem_alerts",
+      "tabel": "SecurityAlerts",
+      "tip": "lihat konteksnya, bukan cuma nama rule."
+    },
+    "t2": {
+      "db": "log_investigasi",
+      "tabel": "InvestigationLogs",
+      "tip": "baca urutan waktunya dari atas ke bawah."
+    },
+    "ih": {
+      "db": "catatan_insiden",
+      "tabel": "IncidentRecords",
+      "tip": "tahan dulu penyebarannya, baru bersihkan."
+    },
+    "th": {
+      "db": "log_hunting",
+      "tabel": "HuntingLogs",
+      "tip": "cari yang menyimpang dari pola normal."
+    },
+    "de": {
+      "db": "rule_deteksi",
+      "tabel": "DetectionRules",
+      "tip": "rule yang baik sunyi saat aman, lantang saat bahaya."
+    },
+    "ti": {
+      "db": "feed_ancaman",
+      "tabel": "ThreatFeed",
+      "tip": "cek sumber, umur, dan relevansinya bagi kita."
+    },
+    "fr": {
+      "db": "artefak_forensik",
+      "tabel": "ForensicArtifacts",
+      "tip": "yang paling cepat hilang, amankan lebih dulu."
+    },
+    "sm": {
+      "db": "dashboard_soc",
+      "tabel": "SocMetrics",
+      "tip": "angka adalah petunjuk, bukan tujuan."
+    }
+  },
+  "tips_berburu": {
+    "judul": "tips berburu",
+    "butir": [
+      "Waktu: terjadi di jam yang tidak biasa?",
+      "Pelaku: apakah akun atau host ini memang biasa melakukannya?",
+      "Pola: berulang dengan rapi, atau menyimpang dari baris lain?"
+    ]
+  },
+  "umpan_salah_log": [
+    "Belum tepat, yuk lihat baris mana yang terlewat atau keliru.",
+    "Hampir. Cek lagi mana yang menyimpang dari pola normal.",
+    "Tidak apa-apa, hunter pun belajar dari tebakan yang meleset."
+  ],
+  "badge": {
+    "judul": "Badge  [i][color=#f97316]Koleksi pencapaianmu.[/color][/i]",
+    "kembali": "←  Menu utama",
+    "kosong": "Belum terbuka",
+    "diraih": "✓ Diraih",
+    "progres": "%d / %d %s",
+    "bagian_hitung": "%d / %d diraih",
+    "kategori": [
+      {
+        "tab": "Badge Streak",
+        "judul": "Badge Streak",
+        "deskripsi": "Badge dari konsistensi bermain: main setiap hari tanpa terputus.",
+        "slot": 8,
+        "grup": "streak"
+      },
+      {
+        "tab": "Kelulusan Peran",
+        "judul": "Kelulusan Peran",
+        "deskripsi": "Badge untuk setiap peran SOC yang berhasil kamu lulusi.",
+        "slot": 8,
+        "grup": "peran"
+      },
+      {
+        "tab": "Perjalanan Belajar",
+        "judul": "Perjalanan Belajar",
+        "deskripsi": "Badge dari tonggak perjalananmu: didapat setiap 10 level yang kamu lulus, dari peran mana pun.",
+        "slot": 8,
+        "grup": "belajar"
+      }
+    ]
+  },
+  "streak_diraih": {
+    "jendela": "Streak",
+    "pil": "✓ Hari ke-%d · %s",
+    "eyebrow_mulai": "STREAK DIMULAI",
+    "eyebrow_lanjut": "STREAK BERLANJUT",
+    "judul_mulai": "Streak pertamamu!",
+    "judul_lanjut": "Streak %d hari!",
+    "info": "Streak bertambah tiap hari kamu menyelesaikan minimal %d level. Belajar lagi besok, ya.",
+    "badge_berikutnya": "BADGE BERIKUTNYA",
+    "sisa": "Belajar %d hari lagi untuk membuka badge ini.",
+    "tombol": "Lanjut"
+  },
+  "detail_badge": {
+    "judul": "Detail badge",
+    "diraih_pada": "Diraih pada %s",
+    "diraih": "Diraih",
+    "pesan_diraih": "Kerja bagus! Badge ini sudah jadi milikmu.",
+    "belum": "Belum diraih",
+    "tutup": "Tutup"
+  },
+  "toko": {
+    "judul": "Toko",
+    "tab_semua": "Semua",
+    "harga": "%d koin",
+    "milik": "Dimiliki",
+    "dipakai": "Dipakai",
+    "tombol_beli": "Beli (%d koin)",
+    "tombol_pakai": "Pakai",
+    "belum_pilih": "Pilih avatar untuk melihat detailnya. Avatar yang belum dibeli bisa dilihat dulu di pratinjau.",
+    "pratinjau": "Pratinjau (belum dibeli)",
+    "pratinjau_kosong": "",
+    "status_beli": "Berhasil membeli %s. Sisa koin: %d [img=18]res://assets/images/icon_koin.svg[/img]",
+    "status_pakai": "%s sekarang dipakai.",
+    "status_gagal": "Pembelian gagal. Coba lagi.",
+    "kurang": {
+      "jendela": "Toko",
+      "eyebrow": "KOIN BELUM CUKUP",
+      "judul": "Koinmu belum cukup",
+      "isi": "%s harganya %d koin [img=18]res://assets/images/icon_koin.svg[/img], sedangkan koinmu sekarang %d [img=18]res://assets/images/icon_koin.svg[/img]. Selesaikan level untuk mendapat koin.",
+      "ok": "Mengerti"
+    },
+    "tombol_dipakai": "Sedang dipakai"
+  },
+  "tutorial_peta": {
+    "headline": "Belajar main di Peta Kantor.",
+    "langkah": "Langkah %d dari %d",
+    "tombol_kembali": "← Pilih peran",
+    "tombol_sebelumnya": "← Sebelumnya",
+    "tombol_lanjut": "Lanjut →",
+    "tombol_mulai": "Coba latihan →",
+    "tombol_langsung": "Langsung main →",
+    "halaman": [
+      {
+        "judul": "Tujuanmu di Peta Kantor",
+        "isi": "Kamu bekerja di kantor SOC. Sewaktu-waktu alarm menyala di salah satu ruangan tim.\n\nBerjalanlah ke ruangan itu dan selesaikan masalahnya sebelum Keamanan kantor habis. Kalau semua masalah di satu level selesai, level itu lulus dan kamu mendapat bintang serta koin.\n\nAda {jumlah_level} level. Level berikutnya terbuka setelah level sebelumnya lulus."
+      },
+      {
+        "judul": "Berjalan dan Kontrol",
+        "isi": "•  Gerakkan maskot dengan tombol panah atau W A S D.\n•  Maskot adalah avatar yang sedang kamu pakai. Ganti di Ruang Ganti.\n•  Kamu hanya bisa berjalan di lantai kantor. Meja, sofa, dan perabot lain menghalangi jalan.\n•  Tombol dua batang di pojok kiri atas (atau Esc) menjeda game. Tekan lagi untuk melanjutkan.\n•  Tombol roda gigi membuka pengaturan volume. Game tetap berjalan selama pengaturan terbuka."
+      },
+      {
+        "judul": "Alarm Menyala",
+        "isi": "Saat ada masalah, lingkaran merah berisi tanda seru berkedip di dekat papan nama ruangan, sirene berbunyi, dan teks di bawah layar menyebut ruangan yang harus kamu datangi.\n\n•  Kamu punya waktu terbatas untuk sampai. Level 1: {batas_awal} detik, level {jumlah_level}: {batas_akhir} detik.\n•  Alarm datang acak. Level 1: tiap {jeda_min_awal} sampai {jeda_maks_awal} detik, level {jumlah_level}: tiap {jeda_min_akhir} sampai {jeda_maks_akhir} detik.\n•  Alarm tetap menyala sampai masalahnya selesai."
+      },
+      {
+        "judul": "Delapan Ruangan Tim",
+        "isi": "Alarm bisa muncul di salah satu dari ruangan ini:\n\n{daftar_ruangan}\n\nHafalkan letak tiap ruangan supaya kamu tidak buang waktu mencarinya."
+      },
+      {
+        "judul": "Menyelesaikan Masalah",
+        "isi": "1.  Masuk ke dalam ruangan yang alarmnya menyala.\n2.  Tombol Selesaikan masalah muncul di bawah layar. Kamu juga bisa menekan E.\n3.  Panel kasus terbuka seperti buku: baca penjelasan, lalu tulis atau perbaiki kode GDScript sesuai soal dan jalankan.\n4.  Kalau kodenya benar, masalah selesai dan alarm berhenti.\n\nPerulangan tanpa henti dan perintah berbahaya ditolak oleh game."
+      },
+      {
+        "judul": "Keamanan Kantor",
+        "isi": "Keamanan dimulai dari 100% dan ditampilkan sebagai batang merah di bilah atas (tiap kotak = 10%), lengkap dengan angka persennya. Kalau menyentuh 0%, level gagal.\n\n•  Jawaban salah mengurangi Keamanan. Level 1: −{salah_awal}%, level {jumlah_level}: −{salah_akhir}%.\n•  Telat sampai ke ruangan juga mengurangi Keamanan. Level 1: −{telat_awal}%, level {jumlah_level}: −{telat_akhir}%.\n•  Benar di percobaan pertama menambah Keamanan +{bonus_aman}%."
+      },
+      {
+        "judul": "Bintang dan Koin",
+        "isi": "Bintang ditentukan oleh sisa Keamanan di akhir level:\n•  80% atau lebih: 3 bintang\n•  50% sampai 79%: 2 bintang\n•  Di bawah 50%: 1 bintang\n\nKoin: {koin_kasus} per masalah selesai, +{koin_sekali} kalau benar di percobaan pertama, dan +{koin_bintang} per bintang. Koin dibayarkan di akhir level yang lulus. Level yang diulang hanya memberi koin kecil.\n\nSiap? Coba latihan interaktif dulu, atau langsung main."
+      }
+    ]
+  },
+  "latihan_peta": {
+    "label_level": "Latihan",
+    "pemandu_langkah": "LATIHAN  %d/%d",
+    "keluar": "Keluar latihan",
+    "info_alarm": "LATIHAN: tanpa batas waktu dan tanpa hukuman",
+    "catatan_salah": "(Latihan: Keamanan tidak berkurang)",
+    "langkah": [
+      "Gerakkan maskot dengan tombol panah atau W A S D. Berjalanlah ke lingkaran oranye di lobi.",
+      "Alarm menyala! Lingkaran merah berkedip menandai ruang {ruang}. Berjalanlah ke sana. Di game asli ada batas waktu {batas} detik, di latihan tidak ada.",
+      "Kamu sudah di ruang {ruang}. Tekan E atau klik Selesaikan masalah. Panel kasus akan terbuka: baca penjelasan, lalu ketik jawaban kodenya."
+    ],
+    "selesai_judul": "Latihan selesai!",
+    "selesai_isi": "Kamu sudah tahu alurnya: jalan ke ruangan beralarm, buka kasus, lalu perbaiki kodenya. Di game asli, jawaban salah dan telat mengurangi Keamanan, dan koin dibayarkan saat level lulus.",
+    "tombol_main": "Mulai Level 1 →",
+    "tombol_ulang": "Ulangi latihan",
+    "tombol_kembali": "← Pilih peran"
+  }
+}

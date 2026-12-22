@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/tutorial_peta.gd" id="1_tp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="Script" path="res://scenes/ui/esc_kembali.gd" id="3_esc"]
+
+[node name="TutorialPeta" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tp")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Tutorial Peta Kantor"
+show_score = false
+
+[node name="EscKembali" type="Node" parent="."]
+script = ExtResource("3_esc")
+scene = "res://scenes/menu/role_select.tscn"

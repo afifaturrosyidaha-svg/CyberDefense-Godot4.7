@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/game/evidence/hipotesis_kartu.gd" id="1_kartu"]
+[ext_resource type="Script" path="res://scenes/game/evidence/ikon_kaca_pembesar.gd" id="2_ikon"]
+[ext_resource type="PackedScene" path="res://scenes/game/evidence/rich_log.tscn" id="3_rich"]
+
+[node name="HipotesisKartu" type="PanelContainer"]
+size_flags_horizontal = 3
+script = ExtResource("1_kartu")
+
+[node name="Isi" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Kepala" type="HBoxContainer" parent="Isi"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Ikon" type="Control" parent="Isi/Kepala"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("2_ikon")
+
+[node name="Judul" type="Label" parent="Isi/Kepala"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = "HIPOTESIS"
+
+[node name="Teks" parent="Isi" instance=ExtResource("3_rich")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 24
+theme_override_font_sizes/bold_font_size = 24
+
+[node name="Catatan" parent="Isi" instance=ExtResource("3_rich")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Pemandu" type="Label" parent="Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+autowrap_mode = 3
+text = "Kalau hipotesis ini benar, bukti apa yang akan muncul di log?"

@@ -1,0 +1,256 @@
+{
+	"_catatan": "Pilihan avatar Kak Haechan tambahan (selain bawaan). Format: lihat komentar di global/avatar.gd. Ekspresi yang tidak diisi memakai gambar netral avatar itu sendiri. 'harga' > 0 = dijual di Toko (koin); tanpa harga = gratis. 'koleksi' mengacu ke blok koleksi di bawah.",
+	"koleksi": {
+		"laki": "Koleksi Laki-laki",
+		"perempuan": "Koleksi Perempuan"
+	},
+	"avatar": [
+		{
+			"id": "kuncir",
+			"nama": "Kak Haechan Siber Perak",
+			"koleksi": "laki",
+			"harga": 60,
+			"deskripsi": "Zirah perak berlampu biru, headset telinga beruang, dan drone baling-baling.",
+			"badan": {
+				"netral": "res://assets/images/avatar/kuncir_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/kuncir_potret.png"
+			}
+		},
+		{
+			"id": "ninja",
+			"nama": "Kak Haechan Ninja Siber",
+			"koleksi": "laki",
+			"harga": 60,
+			"deskripsi": "Tudung hitam bertelinga beruang, masker visor toska, dan drone pengintai.",
+			"badan": {
+				"netral": "res://assets/images/avatar/ninja_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/ninja_potret.png"
+			}
+		},
+		{
+			"id": "pemanah",
+			"nama": "Kak Haechan Penjaga Salju",
+			"koleksi": "perempuan",
+			"harga": 60,
+			"deskripsi": "Zirah putih-biru es dengan rubah putih kecil.",
+			"badan": {
+				"netral": "res://assets/images/avatar/pemanah_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/pemanah_potret.png"
+			}
+		},
+		{
+			"id": "phoenix",
+			"nama": "Kak Haechan Feniks",
+			"koleksi": "perempuan",
+			"harga": 120,
+			"deskripsi": "Zirah oranye menyala dengan anak feniks di sisinya.",
+			"badan": {
+				"netral": "res://assets/images/avatar/phoenix_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/phoenix_potret.png"
+			}
+		},
+		{
+			"id": "tombak",
+			"nama": "Kak Haechan Kapten Emas",
+			"koleksi": "laki",
+			"harga": 120,
+			"deskripsi": "Zirah biru-putih-emas, visor kuning, dan bot bola terbang.",
+			"badan": {
+				"netral": "res://assets/images/avatar/tombak_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/tombak_potret.png"
+			}
+		},
+		{
+			"id": "samurai",
+			"nama": "Kak Haechan Samurai",
+			"koleksi": "laki",
+			"harga": 150,
+			"deskripsi": "Zirah merah-hitam, helm bertanduk emas, dan shuriken melayang.",
+			"badan": {
+				"netral": "res://assets/images/avatar/samurai_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/samurai_potret.png"
+			}
+		},
+		{
+			"id": "penyihir",
+			"nama": "Kak Haechan Penyihir Galaksi",
+			"koleksi": "laki",
+			"harga": 150,
+			"deskripsi": "Jubah dan tudung ungu dengan kubus energi.",
+			"badan": {
+				"netral": "res://assets/images/avatar/penyihir_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/penyihir_potret.png"
+			}
+		},
+		{
+			"id": "mecha",
+			"nama": "Kak Haechan Mecha",
+			"koleksi": "perempuan",
+			"harga": 200,
+			"deskripsi": "Zirah mecha abu-abu berlampu hijau dan drone tempur.",
+			"badan": {
+				"netral": "res://assets/images/avatar/mecha_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/mecha_potret.png"
+			}
+		},
+		{
+			"id": "racer",
+			"nama": "Kak Haechan Racer",
+			"koleksi": "perempuan",
+			"harga": 200,
+			"deskripsi": "Helm balap neon, jaket warna-warni, dan pesawat mini.",
+			"badan": {
+				"netral": "res://assets/images/avatar/racer_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/racer_potret.png"
+			}
+		},
+		{
+			"id": "bintang",
+			"nama": "Kak Haechan Bintang Emas",
+			"koleksi": "perempuan",
+			"harga": 150,
+			"deskripsi": "Zirah putih-emas bermahkota dengan bintang kristal.",
+			"badan": {
+				"netral": "res://assets/images/avatar/bintang_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/bintang_potret.png"
+			}
+		},
+		{
+			"id": "kristal",
+			"nama": "Kak Haechan Ksatria Kristal",
+			"koleksi": "laki",
+			"harga": 150,
+			"deskripsi": "Zirah perak berjubah dengan permata terbang.",
+			"badan": {
+				"netral": "res://assets/images/avatar/kristal_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/kristal_potret.png"
+			}
+		},
+		{
+			"id": "mawar",
+			"nama": "Kak Haechan Mawar",
+			"koleksi": "perempuan",
+			"harga": 200,
+			"deskripsi": "Zirah merah muda dengan burung kecil.",
+			"badan": {
+				"netral": "res://assets/images/avatar/mawar_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/mawar_potret.png"
+			}
+		},
+		{
+			"id": "zamrud",
+			"nama": "Kak Haechan Ksatria Zamrud",
+			"koleksi": "laki",
+			"harga": 200,
+			"deskripsi": "Zirah hijau-emas bermahkota dengan planet bercincin.",
+			"badan": {
+				"netral": "res://assets/images/avatar/zamrud_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/zamrud_potret.png"
+			}
+		},
+		{
+			"id": "ametis",
+			"nama": "Kak Haechan Ametis",
+			"koleksi": "perempuan",
+			"harga": 200,
+			"deskripsi": "Zirah ungu bersayap dengan kupu-kupu kristal.",
+			"badan": {
+				"netral": "res://assets/images/avatar/ametis_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/ametis_potret.png"
+			}
+		},
+		{
+			"id": "bayangan",
+			"nama": "Kak Haechan Bayangan Ungu",
+			"koleksi": "laki",
+			"harga": 150,
+			"deskripsi": "Ninja hitam bermata ungu dengan kubus portal.",
+			"badan": {
+				"netral": "res://assets/images/avatar/bayangan_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/bayangan_potret.png"
+			}
+		},
+		{
+			"id": "firaun",
+			"nama": "Kak Haechan Firaun",
+			"koleksi": "laki",
+			"harga": 200,
+			"deskripsi": "Zirah emas Mesir dengan kumbang skarab.",
+			"badan": {
+				"netral": "res://assets/images/avatar/firaun_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/firaun_potret.png"
+			}
+		},
+		{
+			"id": "roda",
+			"nama": "Kak Haechan Mekanik Roda Gigi",
+			"koleksi": "perempuan",
+			"harga": 150,
+			"deskripsi": "Zirah tembaga, kacamata kerja, dan roda gigi melayang.",
+			"badan": {
+				"netral": "res://assets/images/avatar/roda_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/roda_potret.png"
+			}
+		},
+		{
+			"id": "es",
+			"nama": "Kak Haechan Beruang Es",
+			"koleksi": "laki",
+			"harga": 200,
+			"deskripsi": "Zirah es berkepala beruang dengan kristal salju.",
+			"badan": {
+				"netral": "res://assets/images/avatar/es_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/es_potret.png"
+			}
+		},
+		{
+			"id": "radiasi",
+			"nama": "Kak Haechan Penjaga Radiasi",
+			"koleksi": "perempuan",
+			"harga": 200,
+			"deskripsi": "Pakaian pelindung hijau-kuning, masker gas, dan kubus radiasi.",
+			"badan": {
+				"netral": "res://assets/images/avatar/radiasi_badan.png"
+			},
+			"potret": {
+				"netral": "res://assets/images/avatar/radiasi_potret.png"
+			}
+		}
+	]
+}

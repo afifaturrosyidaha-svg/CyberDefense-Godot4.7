@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/mentor_panel.gd" id="1_mentor"]
+[ext_resource type="Texture2D" path="res://assets/images/mentor_potret_neutral.png" id="2_neutral"]
+[ext_resource type="Texture2D" path="res://assets/images/mentor_potret_happy.png" id="3_happy"]
+[ext_resource type="Texture2D" path="res://assets/images/mentor_potret_sad.png" id="4_sad"]
+
+[node name="MentorPanel" type="PanelContainer"]
+theme_type_variation = &"PanelBare"
+script = ExtResource("1_mentor")
+neutral_img = ExtResource("2_neutral")
+happy_img = ExtResource("3_happy")
+sad_img = ExtResource("4_sad")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Row" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="AvatarFrame" type="PanelContainer" parent="Layout/Row"]
+layout_mode = 2
+theme_type_variation = &"PanelAvatar"
+
+[node name="Avatar" type="TextureRect" parent="Layout/Row/AvatarFrame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("2_neutral")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Names" type="VBoxContainer" parent="Layout/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 2
+
+[node name="NameLabel" type="Label" parent="Layout/Row/Names"]
+layout_mode = 2
+theme_type_variation = &"LabelName"
+text = "Kak Haechan"
+
+[node name="RoleLabel" type="Label" parent="Layout/Row/Names"]
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+text = "Senior SOC Analyst"
+
+[node name="FeedbackText" type="RichTextLabel" parent="Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RichBody"
+bbcode_enabled = true
+text = "Pesan mentor akan muncul di sini."
+fit_content = true
+scroll_active = false

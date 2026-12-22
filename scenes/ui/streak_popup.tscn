@@ -1,0 +1,124 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/streak_popup.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/images/streak/api_nyala.png" id="2"]
+
+[node name="StreakPopup" type="CanvasLayer"]
+layer = 30
+script = ExtResource("1")
+
+[node name="Akar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Redup" type="ColorRect" parent="Akar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.35)
+
+[node name="Kartu" type="PanelContainer" parent="Akar"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -580.0
+offset_top = 100.0
+offset_right = -40.0
+offset_bottom = 100.0
+grow_horizontal = 0
+theme_type_variation = &"PanelLevel"
+
+[node name="Isi" type="VBoxContainer" parent="Akar/Kartu"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Atas" type="HBoxContainer" parent="Akar/Kartu/Isi"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Api" type="TextureRect" parent="Akar/Kartu/Isi/Atas"]
+texture_filter = 1
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Angka" type="Label" parent="Akar/Kartu/Isi/Atas"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelBrand"
+theme_override_font_sizes/font_size = 44
+vertical_alignment = 1
+
+[node name="Rentang" type="Control" parent="Akar/Kartu/Isi/Atas"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Tutup" type="Button" parent="Akar/Kartu/Isi/Atas"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"ButtonGhost"
+text = "×"
+
+[node name="Pesan" type="Label" parent="Akar/Kartu/Isi"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+autowrap_mode = 3
+
+[node name="Pekan" type="HBoxContainer" parent="Akar/Kartu/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Target" type="PanelContainer" parent="Akar/Kartu/Isi"]
+layout_mode = 2
+theme_type_variation = &"PanelAlt"
+
+[node name="Kotak" type="VBoxContainer" parent="Akar/Kartu/Isi/Target"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TargetJudul" type="Label" parent="Akar/Kartu/Isi/Target/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+
+[node name="Baris" type="HBoxContainer" parent="Akar/Kartu/Isi/Target/Kotak"]
+layout_mode = 2
+
+[node name="TargetIsi" type="Label" parent="Akar/Kartu/Isi/Target/Kotak/Baris"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelName"
+
+[node name="TargetHitung" type="Label" parent="Akar/Kartu/Isi/Target/Kotak/Baris"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+
+[node name="Bar" type="ProgressBar" parent="Akar/Kartu/Isi/Target/Kotak"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+show_percentage = false
+
+[node name="Info" type="Label" parent="Akar/Kartu/Isi"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+autowrap_mode = 3
+
+[connection signal="gui_input" from="Akar/Redup" to="." method="_klik_luar"]
+[connection signal="pressed" from="Akar/Kartu/Isi/Atas/Tutup" to="." method="_tutup"]

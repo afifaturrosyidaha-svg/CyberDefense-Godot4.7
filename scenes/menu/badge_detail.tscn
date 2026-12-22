@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/badge_detail.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="pil"]
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+bg_color = Color(0.36078432, 0.7882353, 0.5411765, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.36078432, 0.7882353, 0.5411765, 0.5)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="BadgeDetail" type="CanvasLayer"]
+layer = 30
+script = ExtResource("1")
+
+[node name="Akar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Redup" type="ColorRect" parent="Akar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.5)
+
+[node name="Tengah" type="CenterContainer" parent="Akar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Kartu" type="PanelContainer" parent="Akar/Tengah"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+theme_type_variation = &"PanelLevel"
+
+[node name="Isi" type="VBoxContainer" parent="Akar/Tengah/Kartu"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Atas" type="HBoxContainer" parent="Akar/Tengah/Kartu/Isi"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="Akar/Tengah/Kartu/Isi/Atas"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelHeadline"
+theme_override_font_sizes/font_size = 30
+
+[node name="Silang" type="Button" parent="Akar/Tengah/Kartu/Isi/Atas"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+text = "×"
+
+[node name="Gambar" type="TextureRect" parent="Akar/Tengah/Kartu/Isi"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nama" type="Label" parent="Akar/Tengah/Kartu/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelHeadline"
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Diraih" type="VBoxContainer" parent="Akar/Tengah/Kartu/Isi"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Pil" type="PanelContainer" parent="Akar/Tengah/Kartu/Isi/Diraih"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("pil")
+
+[node name="Tanggal" type="Label" parent="Akar/Tengah/Kartu/Isi/Diraih/Pil"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Pesan" type="Label" parent="Akar/Tengah/Kartu/Isi/Diraih"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Ringkasan" type="HBoxContainer" parent="Akar/Tengah/Kartu/Isi/Diraih"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Kartu1" type="PanelContainer" parent="Akar/Tengah/Kartu/Isi/Diraih/Ringkasan"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PanelAlt"
+
+[node name="Kotak" type="VBoxContainer" parent="Akar/Tengah/Kartu/Isi/Diraih/Ringkasan/Kartu1"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Ket1" type="Label" parent="Akar/Tengah/Kartu/Isi/Diraih/Ringkasan/Kartu1/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+horizontal_alignment = 1
+
+[node name="Nilai1" type="Label" parent="Akar/Tengah/Kartu/Isi/Diraih/Ringkasan/Kartu1/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelName"
+horizontal_alignment = 1
+
+[node name="Kartu2" type="PanelContainer" parent="Akar/Tengah/Kartu/Isi/Diraih/Ringkasan"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PanelAlt"
+
+[node name="Kotak" type="VBoxContainer" parent="Akar/Tengah/Kartu/Isi/Diraih/Ringkasan/Kartu2"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Ket2" type="Label" parent="Akar/Tengah/Kartu/Isi/Diraih/Ringkasan/Kartu2/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+horizontal_alignment = 1
+
+[node name="Nilai2" type="Label" parent="Akar/Tengah/Kartu/Isi/Diraih/Ringkasan/Kartu2/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelName"
+horizontal_alignment = 1
+
+[node name="Belum" type="VBoxContainer" parent="Akar/Tengah/Kartu/Isi"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="BelumJudul" type="Label" parent="Akar/Tengah/Kartu/Isi/Belum"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelName"
+horizontal_alignment = 1
+
+[node name="Deskripsi" type="Label" parent="Akar/Tengah/Kartu/Isi/Belum"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Bar" type="ProgressBar" parent="Akar/Tengah/Kartu/Isi/Belum"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+show_percentage = false
+
+[node name="Progres" type="Label" parent="Akar/Tengah/Kartu/Isi/Belum"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Tutup" type="Button" parent="Akar/Tengah/Kartu/Isi"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_type_variation = &"ButtonOrange"
+
+[connection signal="gui_input" from="Akar/Redup" to="." method="_klik_luar"]
+[connection signal="pressed" from="Akar/Tengah/Kartu/Isi/Atas/Silang" to="." method="_tutup"]
+[connection signal="pressed" from="Akar/Tengah/Kartu/Isi/Tutup" to="." method="_tutup"]

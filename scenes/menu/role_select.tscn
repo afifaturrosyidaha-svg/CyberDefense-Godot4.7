@@ -1,0 +1,522 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/glosarium_button.gd" id="99_glos"]
+[ext_resource type="Script" path="res://scenes/ui/esc_kembali.gd" id="98_esc"]
+
+[ext_resource type="Script" path="res://scenes/ui/scene_button.gd" id="1_btn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="Texture2D" path="res://assets/images/role_tier1.svg" id="4_t1"]
+[ext_resource type="Texture2D" path="res://assets/images/role_tier2.svg" id="5_t2"]
+[ext_resource type="Texture2D" path="res://assets/images/role_handler.svg" id="6_ih"]
+[ext_resource type="Texture2D" path="res://assets/images/role_hunter.svg" id="7_th"]
+[ext_resource type="Script" path="res://scenes/menu/role_select.gd" id="20_rs"]
+[ext_resource type="Texture2D" path="res://assets/images/role_detection.svg" id="21_de"]
+[ext_resource type="Texture2D" path="res://assets/images/role_intel.svg" id="22_ti"]
+[ext_resource type="Texture2D" path="res://assets/images/role_forensic.svg" id="23_fr"]
+[ext_resource type="Texture2D" path="res://assets/images/role_manager.svg" id="24_sm"]
+[ext_resource type="Texture2D" path="res://assets/images/role_peta.svg" id="25_peta"]
+
+
+[ext_resource type="Texture2D" path="res://assets/ui/btn_kartu.png" id="kartu"]
+
+[sub_resource type="StyleBoxTexture" id="sb_open"]
+content_margin_left = 26
+content_margin_top = 24
+content_margin_right = 26
+content_margin_bottom = 26
+texture = ExtResource("kartu")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+
+[node name="RoleSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("20_rs")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Pilih peran"
+show_score = false
+
+[node name="Margin" type="MarginContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 10
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Headline" type="RichTextLabel" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box"]
+layout_mode = 2
+theme_type_variation = &"RichHero"
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "[i][color=#f97316]Pilih meja kerjamu di tim SOC.[/color][/i]"
+fit_content = true
+scroll_active = false
+
+[node name="CardScroll" type="ScrollContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 2
+vertical_scroll_mode = 0
+follow_focus = true
+
+[node name="Cards" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_constants/separation = 18
+
+[node name="RoleCard1" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard1"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard1/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("4_t1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard1/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "SOC Analyst Tier 1 (Triage)"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard1/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Garda terdepan yang memantau peringatan (alert) real-time, melakukan penyaringan awal (triage), memisahkan false positive dari ancaman nyata, dan membuat tiket eskalasi."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="StartButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard1/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Pilih peran →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_select_t1.tscn"
+
+[node name="RoleCard2" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard2"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard2/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("5_t2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard2/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "SOC Analyst Tier 2 (Investigation)"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard2/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Melakukan investigasi lanjutan pada tiket eskalasi dari Tier 1, mengorelasikan data dari berbagai sumber (log, endpoint, jaringan), serta menentukan akar masalah dan cakupan dampak serangan."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="StartButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard2/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"ButtonOrange"
+text = "Pilih peran →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_select_t2.tscn"
+
+[node name="RoleCard3" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard3"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard3/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("6_ih")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard3/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "Incident Handler / Responder (IH/IR)"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard3/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Berfokus pada pengendalian krisis saat insiden terkonfirmasi. Mereka menjalankan playbook respons untuk mengisolasi sistem yang terinfeksi (containment), menghapus ancaman (eradication), dan memulihkan layanan (recovery)."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="StartButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard3/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"ButtonOrange"
+text = "Pilih peran →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_select_ih.tscn"
+
+[node name="RoleCard4" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard4"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard4/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("7_th")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard4/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "Threat Hunter"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard4/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Bekerja secara proaktif (tanpa menunggu alert muncul) untuk mencari jejak penyerang yang mungkin sudah menyusup diam-diam dan lolos dari sistem pertahanan otomatis."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="StartButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard4/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+theme_type_variation = &"ButtonOrange"
+text = "Pilih peran →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_select_th.tscn"
+
+[node name="RoleCard5" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard5"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard5/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("21_de")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard5/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "Detection Engineer"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard5/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Merancang, menulis, menguji, dan menyetel aturan deteksi (seperti aturan SIEM, Sigma rules, atau YARA rules) berdasarkan temuan insiden maupun hasil threat hunting agar sistem makin akurat."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="StartButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard5/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Pilih peran →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_select_de.tscn"
+
+[node name="RoleCard6" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard6"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard6/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("22_ti")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard6/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "Threat Intelligence Analyst (CTI)"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard6/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Mengumpulkan dan menganalisis informasi ancaman eksternal (seperti taktik kelompok peretas, Indicator of Compromise/IoC, dan kerentanan baru) untuk dibagikan kepada Detection Engineer dan Threat Hunter."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="StartButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard6/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Pilih peran →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_select_ti.tscn"
+
+[node name="RoleCard7" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard7"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard7/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("23_fr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard7/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "Digital Forensics & Incident Response (DFIR)"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard7/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Mengumpulkan, menjaga keutuhan, dan menganalisis barang bukti digital (memori RAM, disk image, artefak sistem) secara mendalam guna merekonstruksi kronologi serangan secara presisi, termasuk untuk kebutuhan audit atau hukum."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="StartButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard7/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Pilih peran →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_select_fr.tscn"
+
+[node name="RoleCard8" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard8"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard8/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("24_sm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard8/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "SOC Manager"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard8/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Mengawasi operasional harian seluruh tim, mengatur jadwal shift, memantau metrik kinerja (seperti MTTD dan MTTR), menyusun anggaran, serta menjadi jembatan komunikasi antara tim teknis dan pimpinan eksekutif."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="StartButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/RoleCard8/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Pilih peran →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_select_sm.tscn"
+
+[node name="MapCard" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards"]
+custom_minimum_size = Vector2(480, 620)
+layout_mode = 2
+size_flags_horizontal = 1
+theme_type_variation = &"PanelLevel"
+theme_override_styles/panel = SubResource("sb_open")
+
+[node name="Box" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/MapCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="IconRect" type="TextureRect" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/MapCard/Box"]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("25_peta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/MapCard/Box"]
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+theme_override_font_sizes/font_size = 30
+text = "Peta Kantor"
+autowrap_mode = 3
+
+[node name="DescLabel" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/MapCard/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"LabelCardDesc"
+text = "Jelajahi kantor SOC secara langsung. Saat alarm menyala di salah satu ruangan tim, berlarilah ke sana dan selesaikan kasusnya sebelum Keamanan kantor habis. Belum pernah main? Buka tutorial dulu."
+autowrap_mode = 3
+max_lines_visible = 12
+text_overrun_behavior = 3
+
+[node name="MapButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/MapCard/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Mulai main →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/level_peta.tscn"
+
+[node name="TutorialButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/CardScroll/Cards/MapCard/Box"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Tutorial →"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/tutorial_peta.tscn"
+
+[node name="BottomRow" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box"]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/BottomRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "← Menu utama"
+script = ExtResource("1_btn")
+target_scene = "res://scenes/menu/main_menu.tscn"
+
+[node name="GlossaryButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Box/BottomRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+script = ExtResource("99_glos")
+
+[node name="EscKembali" type="Node" parent="."]
+script = ExtResource("98_esc")
+scene = "res://scenes/menu/main_menu.tscn"

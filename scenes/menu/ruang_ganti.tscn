@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/ruang_ganti.gd" id="1_rg"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="Script" path="res://scenes/ui/glosarium_button.gd" id="3_glos"]
+[ext_resource type="Script" path="res://scenes/ui/esc_kembali.gd" id="4_esc"]
+[ext_resource type="Script" path="res://scenes/ui/avatar_siluet.gd" id="5_siluet"]
+[ext_resource type="Script" path="res://scenes/ui/scene_button.gd" id="6_btn"]
+
+[node name="RuangGanti" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rg")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Dressing Room"
+show_score = false
+show_streak = false
+
+[node name="Margin" type="MarginContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_bottom = 18
+
+[node name="Kotak" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Judul" type="RichTextLabel" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+layout_mode = 2
+theme_type_variation = &"RichHero"
+bbcode_enabled = true
+text = "Dressing Room"
+fit_content = true
+scroll_active = false
+
+[node name="Kartu" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PanelLevel"
+
+[node name="Isi" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Carousel" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+theme_override_constants/separation = 28
+
+[node name="TombolKiri" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/Carousel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "<"
+
+[node name="SlotKiri" type="Control" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/Carousel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 340)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("5_siluet")
+
+[node name="SlotTengah" type="Control" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/Carousel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 340)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("5_siluet")
+
+[node name="SlotKanan" type="Control" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/Carousel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 340)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("5_siluet")
+
+[node name="TombolKanan" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/Carousel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = ">"
+
+[node name="PanelStatus" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_type_variation = &"PanelLog"
+
+[node name="Status" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/PanelStatus"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelLog"
+text = "Status"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TombolPakai" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Pakai Avatar Ini"
+
+[node name="Bawah" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+layout_mode = 2
+
+[node name="Kembali" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+text = "← Menu utama"
+
+[node name="TokoButton" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+text = "Toko"
+script = ExtResource("6_btn")
+target_scene = "res://scenes/menu/toko.tscn"
+
+[node name="Glosarium" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+script = ExtResource("3_glos")
+
+[node name="EscKembali" type="Node" parent="."]
+script = ExtResource("4_esc")
+scene = "res://scenes/menu/main_menu.tscn"
+
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/Carousel/TombolKiri" to="." method="_on_kiri_pressed"]
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/Carousel/TombolKanan" to="." method="_on_kanan_pressed"]
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/TombolPakai" to="." method="_on_pakai_pressed"]
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah/Kembali" to="." method="_kembali"]

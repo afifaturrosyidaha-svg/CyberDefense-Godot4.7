@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/badge.gd" id="1_badge"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="Script" path="res://scenes/ui/glosarium_button.gd" id="3_glos"]
+[ext_resource type="Script" path="res://scenes/ui/esc_kembali.gd" id="4_esc"]
+
+[node name="Badge" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_badge")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Badge"
+show_score = false
+
+[node name="Margin" type="MarginContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 18
+
+[node name="Kotak" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Judul" type="RichTextLabel" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"RichHero"
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+bbcode_enabled = true
+text = "Badge"
+fit_content = true
+scroll_active = false
+
+[node name="TabRow" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TabStreak" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/TabRow"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Badge Streak"
+
+[node name="TabPeran" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/TabRow"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Kelulusan Peran"
+
+[node name="TabBelajar" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/TabRow"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Perjalanan Belajar"
+
+[node name="Kartu" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"PanelLevel"
+
+[node name="Isi" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="KategoriJudul" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelName"
+text = "Badge Streak"
+
+[node name="KategoriDeskripsi" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+text = "Deskripsi kategori"
+
+[node name="Pemisah" type="HSeparator" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+layout_mode = 2
+
+[node name="GridScroll" type="ScrollContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Pad" type="MarginContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/GridScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="Bagian" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/GridScroll/Pad"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Bawah" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+layout_mode = 2
+
+[node name="Kembali" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+focus_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "←  Menu utama"
+
+[node name="Glosarium" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+script = ExtResource("3_glos")
+
+[node name="EscKembali" type="Node" parent="."]
+script = ExtResource("4_esc")
+scene = "res://scenes/menu/main_menu.tscn"

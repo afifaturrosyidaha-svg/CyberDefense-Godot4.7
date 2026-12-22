@@ -1,0 +1,393 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://resources/data_kasus.gd" id="1_ykh0f"]
+
+[resource]
+script = ExtResource("1_ykh0f")
+kasus = [{
+"bukti": [1, 2, 3, 4],
+"dialog": [["H", "Akun admin dihujani percobaan login. Cek log-nya!"], ["K", "Siap. Saya cari IP yang gagal berkali-kali."]],
+"fungsi": "harus_diblokir",
+"judul": "Brute Force",
+"kode": "func harus_diblokir(jumlah_gagal):
+	return false  # HAPUS: baris ini meloloskan semua IP
+	# KETIK di bawah ini
+	
+",
+"log": ["08:01 LOGIN OK    user=sari  ip=192.168.1.10", "02:14 LOGIN GAGAL user=admin ip=203.0.113.45", "02:14 LOGIN GAGAL user=admin ip=203.0.113.45", "02:14 LOGIN GAGAL user=admin ip=203.0.113.45", "02:15 LOGIN OK    user=admin ip=203.0.113.45", "08:05 LOGIN GAGAL user=budi  ip=192.168.1.22"],
+"penjelasan": "Batas percobaan gagal menghentikan tebakan kata sandi. Akun admin yang sudah tembus juga harus direset dan diberi MFA.",
+"petunjuk": "Gunakan perbandingan: return jumlah_gagal >= ...",
+"ruang": 0,
+"tes": [[[1], false], [[2], false], [[3], true], [[50], true]],
+"tingkat": 1,
+"tugas": "Kembalikan true jika IP gagal login 3 kali atau lebih. Hapus baris yang mengizinkan semua IP."
+}, {
+"bukti": [0, 2, 3],
+"dialog": [["H", "Sari menerima email 'reset kata sandi' yang aneh."], ["K", "Saya periksa pengirim dan tautannya."]],
+"fungsi": "pengirim_palsu",
+"judul": "Phishing",
+"kode": "func pengirim_palsu(email):
+	return not email.contains(\"kantor\")  # HAPUS: terlalu longgar
+	# KETIK di bawah ini
+	
+",
+"log": ["Dari: IT Support <admin@kant0r-secure.com>", "Kepada: sari@kantor.co.id", "Subjek: SEGERA! Akun diblokir dalam 1 jam", "Tautan: http://kantor.co.id.login-verif.xyz", "Salam, Tim IT"],
+"penjelasan": "Periksa domain persis setelah tanda @. Kata 'kantor' di mana saja bukan jaminan asli.",
+"petunjuk": "String punya ends_with(). Contoh: not email.ends_with(\"@...\")",
+"ruang": 5,
+"tes": [[["budi@kantor.co.id"], false], [["admin@kant0r-secure.com"], true], [["it@kantor.co.id.evil.xyz"], true]],
+"tingkat": 1,
+"tugas": "Domain resmi hanya kantor.co.id. Kembalikan true jika alamat pengirim PALSU."
+}, {
+"bukti": [1, 3, 4],
+"dialog": [["H", "Laptop keuangan lambat dan mengirim data keluar."], ["K", "Saya cari proses yang mencurigakan."]],
+"fungsi": "cari_malware",
+"judul": "Malware di komputer",
+"kode": "func cari_malware(proses):
+	# proses = [{\"nama\": \"a.exe\", \"folder\": \"Temp\"}, ...]
+	var hasil = []
+	for p in proses:
+		hasil.append(p[\"nama\"])  # HAPUS lalu ganti dengan yang benar
+	return hasil
+",
+"log": ["PID 410  explorer.exe   C:\\Windows", "PID 977  svch0st.exe    C:\\Users\\budi\\Temp", "PID 512  excel.exe      C:\\Program Files", "NET      svch0st.exe -> 198.51.100.7:4444", "REG      Autorun: svch0st.exe"],
+"penjelasan": "Nama mirip proses Windows di folder Temp adalah tanda klasik malware. Isolasi laptop, lalu bersihkan.",
+"petunjuk": "if p[\"folder\"] == \"Temp\":  lalu append di dalam if (menjorok satu Tab).",
+"ruang": 2,
+"tes": [[[[{
+"folder": "Windows",
+"nama": "explorer.exe"
+}, {
+"folder": "Temp",
+"nama": "svch0st.exe"
+}]], ["svch0st.exe"]], [[[{
+"folder": "Program Files",
+"nama": "excel.exe"
+}]], []]],
+"tingkat": 2,
+"tugas": "Kembalikan daftar nama proses yang berjalan dari folder Temp, supaya bisa dikarantina."
+}, {
+"bukti": [1, 3],
+"dialog": [["H", "Rule PowerShell kita membanjiri alert palsu."], ["K", "Saya lihat mana yang benar-benar berbahaya."]],
+"fungsi": "alert",
+"judul": "Aturan deteksi yang salah",
+"kode": "func alert(perintah):
+	return perintah.contains(\"powershell\")  # HAPUS: semua PowerShell kena
+	# KETIK di bawah ini
+	
+",
+"log": ["ALERT powershell.exe Get-Date", "ALERT powershell.exe -EncodedCommand SQBFAFgA", "ALERT powershell.exe Get-Process", "ALERT powershell.exe -enc aQB3AHIA"],
+"penjelasan": "Rule yang baik menyasar perilaku berbahaya, bukan nama program. Alert palsu berkurang.",
+"petunjuk": "Ubah ke huruf kecil dulu: perintah.to_lower().contains(...)",
+"ruang": 4,
+"tes": [[["powershell Get-Date"], false], [["powershell -EncodedCommand SQ"], true], [["powershell -ENC aQ"], true]],
+"tingkat": 2,
+"tugas": "Alert hanya untuk perintah tersandi: mengandung -enc (huruf besar/kecil diabaikan)."
+}, {
+"bukti": [1, 2],
+"dialog": [["H", "Akun Rina login dari dua negara hampir bersamaan."], ["K", "Itu perjalanan yang mustahil. Saya cek."]],
+"fungsi": "kunci_akun",
+"judul": "Akun mencurigakan",
+"kode": "func kunci_akun(negara_lama, negara_baru, selisih_menit):
+	return false  # HAPUS
+	# KETIK di bawah ini
+	
+",
+"log": ["09:00 rina LOGIN  Surabaya", "09:20 rina LOGIN  Moskow", "09:22 rina EXPORT data_gaji.xlsx", "09:30 andi LOGIN  Jakarta"],
+"penjelasan": "Impossible travel berarti kata sandi kemungkinan bocor. Kunci akun, cabut sesi, lalu reset.",
+"petunjuk": "Gabungkan dua syarat dengan and, pakai != untuk 'berbeda'.",
+"ruang": 1,
+"tes": [[["ID", "RU", 20], true], [["ID", "ID", 5], false], [["ID", "SG", 600], false]],
+"tingkat": 2,
+"tugas": "Kunci akun jika negaranya berbeda DAN selisih waktu kurang dari 60 menit."
+}, {
+"bukti": [0, 1, 2, 3, 4],
+"dialog": [["H", "Satu IP asing mengetuk banyak port server kita dalam sekejap."], ["K", "Itu pola pemindaian. Saya hitung port yang dicoba."]],
+"fungsi": "pemindaian",
+"judul": "Pemindaian port",
+"kode": "func pemindaian(jumlah_port, detik):
+	return false  # HAPUS
+	# KETIK di bawah ini
+	
+",
+"log": ["10:02:01 DROP src=198.51.100.9 dport=22", "10:02:01 DROP src=198.51.100.9 dport=23", "10:02:02 DROP src=198.51.100.9 dport=80", "10:02:02 DROP src=198.51.100.9 dport=443", "10:02:03 DROP src=198.51.100.9 dport=3389", "10:15:40 ALLOW src=192.168.1.30 dport=443"],
+"penjelasan": "Pemindai port mengetuk banyak pintu dengan cepat untuk mencari yang terbuka. Blokir IP-nya dan pantau apakah ada yang berhasil masuk setelahnya.",
+"petunjuk": "Gabungkan dua syarat dengan and: satu untuk jumlah port, satu untuk detik.",
+"ruang": 0,
+"tes": [[[5, 3], true], [[4, 3], false], [[5, 60], false], [[30, 10], true]],
+"tingkat": 1,
+"tugas": "Kembalikan true jika satu IP mencoba 5 port berbeda atau lebih dalam 10 detik atau kurang."
+}, {
+"bukti": [0, 1, 2],
+"dialog": [["H", "Folder Keuangan penuh file aneh, dan ada catatan tebusan!"], ["K", "Saya periksa ekstensi file yang berubah."]],
+"fungsi": "terenkripsi",
+"judul": "Ransomware mengenkripsi file",
+"kode": "func terenkripsi(nama_file):
+	return false  # HAPUS
+	# KETIK di bawah ini
+	
+",
+"log": ["07:58 RENAME laporan_q3.xlsx -> laporan_q3.xlsx.locked", "07:58 RENAME gaji_2026.docx -> gaji_2026.docx.locked", "07:59 CREATE BACA_SAYA.txt  isi: Bayar 2 BTC untuk membuka file", "08:10 OPEN   notulen.txt  (normal)"],
+"penjelasan": "Ransomware mengubah ekstensi file setelah mengenkripsinya. Segera isolasi komputer dari jaringan, jangan bayar tebusan, dan pulihkan dari cadangan.",
+"petunjuk": "String punya ends_with(). Contoh: nama_file.ends_with(\".abc\")",
+"ruang": 2,
+"tes": [[["laporan.docx"], false], [["laporan.docx.locked"], true], [["locked_notes.txt"], false]],
+"tingkat": 1,
+"tugas": "Kembalikan true jika nama file berakhiran .locked, supaya file terenkripsi bisa dihitung."
+}, {
+"bukti": [0, 2],
+"dialog": [["H", "Ada email tagihan dengan lampiran mencurigakan di antrean."], ["K", "Saya periksa nama lampirannya."]],
+"fungsi": "lampiran_berbahaya",
+"judul": "Lampiran email berbahaya",
+"kode": "func lampiran_berbahaya(nama):
+	return false  # HAPUS
+	# KETIK di bawah ini
+	
+",
+"log": ["Dari: tagihan@pembayaran-cepat.biz", "Subjek: Faktur 8821 belum dibayar", "Lampiran: faktur_8821.pdf.exe", "Ukuran: 2,4 MB"],
+"penjelasan": "Ekstensi ganda seperti .pdf.exe menipu korban agar mengira file itu aman. Yang menentukan jenis file adalah ekstensi terakhir.",
+"petunjuk": "Ubah ke huruf kecil dulu: nama.to_lower().ends_with(...), lalu gabungkan tiga pengecekan dengan or.",
+"ruang": 0,
+"tes": [[["laporan.pdf"], false], [["faktur.pdf.exe"], true], [["TAGIHAN.SCR"], true], [["skrip.js"], true], [["catatan.txt"], false]],
+"tingkat": 1,
+"tugas": "Kembalikan true jika lampiran berakhiran .exe, .js, atau .scr (huruf besar/kecil diabaikan)."
+}, {
+"bukti": [0, 2],
+"dialog": [["H", "Audit menemukan akun dengan kata sandi yang mudah ditebak."], ["K", "Saya buat aturan pengecekan kata sandi."]],
+"fungsi": "sandi_lemah",
+"judul": "Kata sandi lemah",
+"kode": "func sandi_lemah(sandi):
+	return false  # HAPUS
+	# KETIK di bawah ini
+	
+",
+"log": ["akun budi   panjang sandi: 5 karakter", "akun sari   panjang sandi: 16 karakter, tanpa pola umum", "akun andi   sandi mengandung urutan 123", "akun rina   panjang sandi: 14 karakter, tanpa pola umum"],
+"penjelasan": "Sandi pendek dan pola berurutan cepat ditebak. Sandi panjang berupa frasa lebih aman, apalagi bila ditambah MFA.",
+"petunjuk": "length() memberi panjang teks, contains() mengecek isinya. Gabungkan dengan or.",
+"ruang": 7,
+"tes": [[["Abc12"], true], [["kopi123kopi99"], true], [["Hutan-Biru-Sore"], false], [["Merah-Putih-1945"], false]],
+"tingkat": 1,
+"tugas": "Sandi lemah jika kurang dari 10 karakter ATAU mengandung 123. Kembalikan true jika lemah."
+}, {
+"bukti": [0, 2],
+"dialog": [["H", "Ada beberapa celah baru dan kita hanya sempat menambal dua. Pilih yang paling mendesak!"], ["K", "Saya lihat skor dan apakah server terpapar internet."]],
+"fungsi": "patch_segera",
+"judul": "Patch yang tertunda",
+"kode": "func patch_segera(skor, terpapar):
+	return false  # HAPUS
+	# KETIK di bawah ini
+	
+",
+"log": ["CVE-2026-1001  skor 9.8  server-web   terpapar internet", "CVE-2026-1002  skor 7.5  server-hr    hanya internal", "CVE-2026-1003  skor 7.8  gateway-vpn  terpapar internet", "CVE-2026-1004  skor 4.3  printer      hanya internal"],
+"penjelasan": "Skor CVSS saja tidak cukup. Celah yang terpapar internet lebih cepat dieksploitasi, jadi ditambal lebih dulu.",
+"petunjuk": "Syarat kedua perlu tanda kurung: satu_syarat or (syarat_a and terpapar).",
+"ruang": 7,
+"tes": [[[9.5, false], true], [[7.5, true], true], [[7.5, false], false], [[4.0, true], false], [[9.0, false], true]],
+"tingkat": 2,
+"tugas": "Patch SEGERA jika skor 9.0 ke atas, atau skor 7.0 ke atas dan terpapar internet. Kembalikan true jika harus segera."
+}, {
+"bukti": [1, 2],
+"dialog": [["H", "Lalu lintas DNS dari satu PC pengembang tampak ganjil."], ["K", "Subdomainnya panjang dan acak. Saya buat aturan deteksinya."]],
+"fungsi": "curiga_dns",
+"judul": "Deteksi DNS tunneling",
+"kode": "func curiga_dns(domain):
+	return false  # HAPUS
+	# KETIK di bawah ini
+	
+",
+"log": ["14:08 query A   www.kantor.co.id", "14:09 query TXT 9f8a7b6c5d4e3f2a1b0c9f8a7b6c5d4e3f2a1b0c.sync.cdn-info.xyz", "14:10 query TXT 3c1d9e7a5b2f80613c1d9e7a5b2f80613c1d9e7a.sync.cdn-info.xyz", "14:11 query A   mail.kantor.co.id"],
+"penjelasan": "DNS tunneling menyelundupkan data lewat nama domain yang panjang dan acak. Blokir domainnya dan periksa PC asal untuk malware.",
+"petunjuk": "domain.split(\".\")[0] mengambil bagian pertama. Lalu cek panjangnya dengan length().",
+"ruang": 4,
+"tes": [[["www.kantor.co.id"], false], [["mail.kantor.co.id"], false], [["9f8a7b6c5d4e3f2a1b0c9f8a7b6c5d4e3f2a1b0c.sync.cdn-info.xyz"], true], [["a.b.c"], false]],
+"tingkat": 2,
+"tugas": "Kembalikan true jika bagian pertama domain (sebelum titik pertama) lebih dari 30 karakter."
+}, {
+"bukti": [0, 1, 2, 3],
+"dialog": [["H", "Satu laptop menghubungi server luar dengan jeda yang sangat teratur."], ["K", "Jeda sesempurna itu biasanya malware yang melapor ke server pengendali."]],
+"fungsi": "beacon",
+"judul": "Malware melapor berkala",
+"kode": "func beacon(selisih):
+	# selisih = [60, 61, 60, ...]
+	return false  # HAPUS lalu ganti dengan yang benar
+",
+"log": ["03:00:00 PC-FIN-04 -> 203.0.113.80:443", "03:01:00 PC-FIN-04 -> 203.0.113.80:443", "03:02:01 PC-FIN-04 -> 203.0.113.80:443", "03:03:01 PC-FIN-04 -> 203.0.113.80:443", "09:15:22 PC-HR-02  -> www.kantor.co.id:443"],
+"penjelasan": "Manusia jarang melakukan sesuatu dengan jeda yang sama persis. Pola ini disebut beaconing: malware melapor berkala ke server pengendali (C2). Blokir tujuannya dan isolasi laptop.",
+"petunjuk": "Jika jeda kurang dari 4, return false. Lalu for s in selisih: dan cek abs(s - selisih[0]) > 1.",
+"ruang": 5,
+"tes": [[[[60, 60, 61, 60, 60]], true], [[[5, 300, 12, 90]], false], [[[60, 60, 60]], false], [[[30, 31, 30, 29]], true]],
+"tingkat": 3,
+"tugas": "selisih = jeda antar koneksi dalam detik. Kembalikan true jika ada minimal 4 jeda dan semuanya berbeda paling banyak 1 detik dari jeda pertama."
+}, {
+"bukti": [1, 2],
+"dialog": [["H", "Ada unggahan besar dari server file di jam yang tidak wajar."], ["K", "Ukuran dan jamnya perlu dicek bersama."]],
+"fungsi": "eksfiltrasi",
+"judul": "Data keluar tengah malam",
+"kode": "func eksfiltrasi(mb_keluar, jam):
+	return false  # HAPUS
+	# KETIK di bawah ini
+	
+",
+"log": ["10:30 server-file UPLOAD 12 MB  -> cloud-kantor.co.id", "03:12 server-file UPLOAD 900 MB -> 198.51.100.77", "03:40 server-file UPLOAD 650 MB -> 198.51.100.77", "14:05 server-file UPLOAD 40 MB  -> mitra.co.id"],
+"penjelasan": "Data besar keluar di luar jam kerja ke tujuan asing adalah tanda eksfiltrasi. Putus koneksinya, amankan server, dan telusuri akun yang dipakai.",
+"petunjuk": "Syarat jam punya dua kemungkinan. Gabungkan keduanya dengan or di dalam tanda kurung.",
+"ruang": 1,
+"tes": [[[900, 3], true], [[900, 14], false], [[100, 3], false], [[600, 23], true], [[500, 3], false]],
+"tingkat": 2,
+"tugas": "Kembalikan true jika unggahan lebih dari 500 MB dan terjadi di luar jam kerja: sebelum jam 6 atau jam 22 ke atas."
+}, {
+"bukti": [0, 1, 2, 3],
+"dialog": [["H", "Satu akun admin login ke banyak komputer berbeda dalam sepuluh menit."], ["K", "Penyerang berpindah antar mesin. Saya hitung komputer yang berbeda."]],
+"fungsi": "gerak_lateral",
+"judul": "Gerak lateral",
+"kode": "func gerak_lateral(daftar_host):
+	var unik = []
+	# KETIK: kumpulkan host yang berbeda ke dalam unik
+	return false  # HAPUS lalu ganti dengan yang benar
+",
+"log": ["11:00 adm.budi LOGIN pc-keuangan-01", "11:03 adm.budi LOGIN pc-hr-02", "11:05 adm.budi LOGIN srv-file-01", "11:08 adm.budi LOGIN dc-01", "11:09 sari     LOGIN pc-keuangan-03"],
+"penjelasan": "Gerak lateral berarti penyerang berpindah dari satu komputer ke komputer lain memakai akun curian. Reset kata sandi akun, cabut sesi aktif, dan periksa komputer yang dimasuki.",
+"petunjuk": "for h in daftar_host: lalu if not unik.has(h): unik.append(h). Terakhir cek unik.size().",
+"ruang": 3,
+"tes": [[[["a", "b", "a", "b", "a"]], false], [[["pc1", "pc2", "srv1", "dc1"]], true], [[["pc1", "pc1", "pc1", "pc1", "pc1"]], false], [[["a", "b", "c", "a", "d", "b"]], true]],
+"tingkat": 4,
+"tugas": "daftar_host = komputer yang dimasuki satu akun. Kembalikan true jika ada 4 komputer BERBEDA atau lebih."
+}, {
+"bukti": [2, 3],
+"dialog": [["H", "Kita punya hash resmi file sistem. Bandingkan dengan yang ada di laptop korban."], ["K", "Beda satu karakter saja berarti file sudah diubah."]],
+"fungsi": "file_diubah",
+"judul": "File sistem diubah",
+"kode": "func file_diubah(hash_asli, hash_sekarang):
+	return hash_asli != hash_sekarang  # HAPUS: huruf besar dan kecil dianggap beda
+	# KETIK di bawah ini
+	
+",
+"log": ["hash resmi   svchost.exe  A1B2C3D4E5F60718", "hash laptop   svchost.exe  a1b2c3d4e5f60718", "hash resmi   sysupd.dll   99AA88BB77CC66DD", "hash laptop   sysupd.dll   99aa88bb77cc66de"],
+"penjelasan": "Hash yang berbeda berarti isi file berubah, misalnya disusupi malware. Simpan file asli sebagai bukti dan jangan jalankan file yang hash-nya tidak cocok.",
+"petunjuk": "Samakan huruf dengan to_lower() pada kedua hash sebelum dibandingkan.",
+"ruang": 6,
+"tes": [[["ABC123", "abc123"], false], [["abc123", "abc124"], true], [["FF00", "ff00"], false], [["FF00", "FF01"], true]],
+"tingkat": 2,
+"tugas": "Hash heksadesimal tidak membedakan huruf besar/kecil. Kembalikan true jika isi kedua hash BERBEDA."
+}, {
+"bukti": [1],
+"dialog": [["H", "Log kejadian dari laptop korban tidak berurutan. Cari kejadian paling awal."], ["K", "Kejadian pertama biasanya jalan masuk penyerang."]],
+"fungsi": "kejadian_pertama",
+"judul": "Susun lini masa serangan",
+"kode": "func kejadian_pertama(kejadian):
+	var awal = kejadian[0]
+	# KETIK: cari kejadian dengan waktu paling awal
+	return awal[1]  # HAPUS lalu ganti dengan yang benar
+",
+"log": ["09:15 Data dikirim keluar", "08:59 Lampiran email dibuka", "09:02 Makro dijalankan", "09:10 Akun admin dibuat"],
+"penjelasan": "Lini masa yang rapi menunjukkan urutan serangan dari awal sampai akhir. Kejadian paling awal biasanya jalan masuk penyerang, tempat penutupan celah harus dimulai.",
+"petunjuk": "for k in kejadian: if k[0] < awal[0]: awal = k. Lalu return awal[1].",
+"ruang": 6,
+"tes": [[[[["09:15", "kirim data"], ["08:59", "buka lampiran"], ["09:02", "jalan makro"]]], "buka lampiran"], [[[["10:00", "a"], ["10:05", "b"]]], "a"], [[[["23:10", "x"], ["00:05", "y"], ["12:00", "z"]]], "y"]],
+"tingkat": 4,
+"tugas": "kejadian = [[\"09:15\", \"kirim data\"], ...]. Kembalikan NAMA kejadian dengan waktu paling awal. Teks \"HH:MM\" bisa dibandingkan dengan tanda <."
+}, {
+"bukti": [1, 3, 4],
+"dialog": [["H", "Tim intel mengirim daftar IP berbahaya. Berapa kali muncul di log kita?"], ["K", "Saya hitung kecocokannya."]],
+"fungsi": "hitung_ioc",
+"judul": "Cocokkan IOC",
+"kode": "func hitung_ioc(log_ip, ioc):
+	var jumlah = 0
+	# KETIK: hitung entri yang cocok
+	return jumlah
+",
+"log": ["daftar IOC: 203.0.113.9, 198.51.100.7", "10:01 keluar -> 203.0.113.9", "10:05 keluar -> 8.8.8.8", "10:09 keluar -> 198.51.100.7", "10:12 keluar -> 203.0.113.9"],
+"penjelasan": "IOC adalah jejak yang menandakan serangan, seperti IP atau domain berbahaya. Mencocokkannya dengan log menunjukkan mesin mana yang sudah terhubung ke penyerang.",
+"petunjuk": "for ip in log_ip: if ioc.has(ip): jumlah += 1",
+"ruang": 5,
+"tes": [[[["1.1.1.1", "9.9.9.9", "1.1.1.1"], ["1.1.1.1"]], 2], [[["8.8.8.8"], ["1.1.1.1"]], 0], [[["a", "b", "c"], ["a", "c"]], 2]],
+"tingkat": 2,
+"tugas": "log_ip = IP tujuan di log, ioc = daftar IP berbahaya. Kembalikan JUMLAH entri log_ip yang ada di ioc (yang berulang dihitung tiap kali)."
+}, {
+"bukti": [0, 1, 2],
+"dialog": [["H", "Manajer minta rata-rata waktu respons insiden bulan ini."], ["K", "Saya hitung rata-rata menitnya."]],
+"fungsi": "rata_rata_respons",
+"judul": "Ukur waktu respons",
+"kode": "func rata_rata_respons(menit):
+	var total = 0.0
+	# KETIK: jumlahkan semua menit, lalu bagi
+	return 0.0  # HAPUS lalu ganti dengan yang benar
+",
+"log": ["INS-101  selesai dalam 10 menit", "INS-102  selesai dalam 20 menit", "INS-103  selesai dalam 30 menit", "INS-104  masih terbuka"],
+"penjelasan": "Rata-rata waktu respons (MTTR) mengukur seberapa cepat tim menangani insiden. Angka ini membantu manajer menilai perlunya tambahan orang atau pelatihan.",
+"petunjuk": "Cek menit.is_empty() dulu. Lalu for m in menit: total += m, dan akhirnya total / menit.size().",
+"ruang": 7,
+"tes": [[[[10, 20, 30]], 20.0], [[[]], 0.0], [[[5, 10]], 7.5], [[[7]], 7.0]],
+"tingkat": 3,
+"tugas": "menit = daftar lama penanganan. Kembalikan rata-ratanya (jumlah dibagi banyaknya). Jika daftar kosong, kembalikan 0.0."
+}, {
+"bukti": [1, 2],
+"dialog": [["H", "Antrean penuh. Tangani yang paling parah dulu!"], ["K", "Saya urutkan dari skor tertinggi dan yang di bawah 8 ditunda."]],
+"fungsi": "prioritas",
+"judul": "Antrean alert membludak",
+"kode": "func prioritas(alert):
+	var penting = []
+	# KETIK: pilih alert skor >= 8, urutkan, lalu ambil namanya
+	return []  # HAPUS lalu ganti dengan yang benar
+",
+"log": ["ALERT Port scan          skor 5", "ALERT Ransomware aktif   skor 9", "ALERT Login tak biasa    skor 8.5", "ALERT Update gagal       skor 2"],
+"penjelasan": "Saat alert menumpuk, urutkan berdasarkan dampak. Insiden berat ditangani dulu, yang ringan menunggu atau diotomasi.",
+"petunjuk": "penting.sort_custom(func(x, y): return x[\"skor\"] > y[\"skor\"]) mengurutkan dari yang terbesar.",
+"ruang": 2,
+"tes": [[[[{
+"nama": "A",
+"skor": 5
+}, {
+"nama": "B",
+"skor": 9
+}, {
+"nama": "C",
+"skor": 8.5
+}]], ["B", "C"]], [[[{
+"nama": "X",
+"skor": 2
+}]], []], [[[{
+"nama": "P",
+"skor": 8
+}, {
+"nama": "Q",
+"skor": 10
+}]], ["Q", "P"]]],
+"tingkat": 4,
+"tugas": "alert = [{\"nama\": \"A\", \"skor\": 9}, ...]. Kembalikan daftar NAMA alert dengan skor 8 atau lebih, urut dari skor tertinggi."
+}, {
+"bukti": [1, 3],
+"dialog": [["H", "Ada permintaan aneh ke halaman web kita."], ["K", "Isinya trik SQL. Saya buat aturan deteksinya."]],
+"fungsi": "sqli",
+"judul": "Deteksi SQL injection",
+"kode": "func sqli(query):
+	return query.contains(\"'\")  # HAPUS: nama seperti o'brien ikut kena
+	# KETIK di bawah ini
+	
+",
+"log": ["GET /produk?id=5", "GET /produk?id=5' OR '1'='1", "GET /cari?nama=o'brien", "GET /produk?id=1 UNION SELECT user,pass FROM admin"],
+"penjelasan": "Penyerang menyisipkan perintah SQL lewat kolom input. Rule yang baik menargetkan pola berbahaya, bukan semua tanda kutip, supaya alert palsu sedikit.",
+"petunjuk": "Ubah ke huruf kecil lalu cek tiga pola dengan contains() dan or.",
+"ruang": 4,
+"tes": [[["id=5"], false], [["id=5' OR '1'='1"], true], [["id=1 UNION SELECT user,pass"], true], [["nama=o'brien"], false], [["id=5; --"], true]],
+"tingkat": 3,
+"tugas": "Kembalikan true jika query mengandung \"' or \", \"union select\", atau \"--\" (huruf besar/kecil diabaikan). Satu tanda kutip saja (o'brien) bukan serangan."
+}]
+latihan = {
+"bukti": [0, 1, 2],
+"dialog": [["H", "Ini latihan, jadi santai saja. Kita coba satu kasus mudah dulu."], ["K", "Siap, Kak. Saya baca lognya."]],
+"fungsi": "harus_diblokir",
+"judul": "Latihan: Blokir IP",
+"kode": "func harus_diblokir(jumlah_gagal):
+	return false  # HAPUS: baris ini meloloskan semua IP
+	# KETIK di bawah ini
+	
+",
+"log": ["02:14 LOGIN GAGAL user=admin ip=203.0.113.45", "02:14 LOGIN GAGAL user=admin ip=203.0.113.45", "02:14 LOGIN GAGAL user=admin ip=203.0.113.45", "08:05 LOGIN OK    user=sari  ip=192.168.1.10"],
+"penjelasan": "Tiga kali gagal login berturut-turut dari satu IP adalah tanda tebakan kata sandi. Memblokir IP setelah batas tertentu menghentikan serangan semacam ini.",
+"petunjuk": "Ketik: return jumlah_gagal > 2",
+"ruang": 0,
+"tes": [[[1], false], [[2], false], [[3], true], [[10], true]],
+"tingkat": 1,
+"tugas": "Kembalikan true jika jumlah gagal login LEBIH DARI 2. Hapus baris return false, lalu ketik jawabanmu."
+}

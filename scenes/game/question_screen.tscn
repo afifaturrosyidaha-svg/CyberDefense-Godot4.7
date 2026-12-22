@@ -1,0 +1,302 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/game/question_screen.gd" id="1_qs"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mentor_panel.tscn" id="2_mentor"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_correct.wav" id="3_ok"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_wrong.wav" id="4_bad"]
+[ext_resource type="PackedScene" path="res://scenes/game/evidence/rich_log.tscn" id="5_rich"]
+
+[sub_resource type="StyleBoxFlat" id="Border_green"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3608, 0.7882, 0.5412, 1)
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+
+[sub_resource type="StyleBoxFlat" id="Border_red"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.4196, 0.3569, 1)
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+
+[node name="QuestionScreen" type="HBoxContainer"]
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+script = ExtResource("1_qs")
+
+[node name="LeftPane" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 5.0
+theme_type_variation = &"PanelPane"
+
+[node name="Box" type="VBoxContainer" parent="LeftPane"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="StoryScroll" type="ScrollContainer" parent="LeftPane/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="StoryBox" type="VBoxContainer" parent="LeftPane/Box/StoryScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="CaseLabel" type="Label" parent="LeftPane/Box/StoryScroll/StoryBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelEyebrow"
+
+[node name="TitleLabel" type="Label" parent="LeftPane/Box/StoryScroll/StoryBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelRule"
+autowrap_mode = 3
+
+[node name="Mentor" parent="LeftPane/Box/StoryScroll/StoryBox" instance=ExtResource("2_mentor")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="LeftPane/Box"]
+layout_mode = 2
+
+[node name="QBox" type="VBoxContainer" parent="LeftPane/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+theme_override_constants/separation = 10
+
+[node name="QuestionLabel" type="Label" parent="LeftPane/Box/QBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelEyebrow"
+
+[node name="QuestionText" type="Label" parent="LeftPane/Box/QBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelQuestion"
+autowrap_mode = 3
+
+[node name="DecBox" type="VBoxContainer" parent="LeftPane/Box/QBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Langkah1" type="Label" parent="LeftPane/Box/QBox/DecBox"]
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = "Langkah 1 · Keputusan"
+
+[node name="DecisionRow" type="HBoxContainer" parent="LeftPane/Box/QBox/DecBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AnswerScroll" type="ScrollContainer" parent="LeftPane/Box/QBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="AnswerBox" type="VBoxContainer" parent="LeftPane/Box/QBox/AnswerScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ReasonBox" type="VBoxContainer" parent="LeftPane/Box/QBox/AnswerScroll/AnswerBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Petunjuk" type="Label" parent="LeftPane/Box/QBox/AnswerScroll/AnswerBox/ReasonBox"]
+layout_mode = 2
+text = "Bagus. Sekarang pilih alasan yang paling tepat untuk keputusanmu."
+autowrap_mode = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="LeftPane/Box/QBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ResetButton" type="Button" parent="LeftPane/Box/QBox/ActionRow"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonGhost"
+text = "Ulangi"
+
+[node name="SubmitButton" type="Button" parent="LeftPane/Box/QBox/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Kirim jawaban  [Enter]"
+
+[node name="NextButton" type="Button" parent="LeftPane/Box/QBox"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonOrange"
+text = "Soal berikutnya  [Spasi]"
+
+[node name="RightCard" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 6.0
+theme_type_variation = &"PanelCode"
+
+[node name="Layout" type="VBoxContainer" parent="RightCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Head" type="PanelContainer" parent="RightCard/Layout"]
+layout_mode = 2
+theme_type_variation = &"PanelCodeHead"
+
+[node name="DbLabel" type="Label" parent="RightCard/Layout/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelDb"
+vertical_alignment = 1
+
+[node name="Body" type="MarginContainer" parent="RightCard/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 18
+
+[node name="BodyScroll" type="ScrollContainer" parent="RightCard/Layout/Body"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="BodyBox" type="VBoxContainer" parent="RightCard/Layout/Body/BodyScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="TipLabel" parent="RightCard/Layout/Body/BodyScroll/BodyBox" instance=ExtResource("5_rich")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="QueryLabel" parent="RightCard/Layout/Body/BodyScroll/BodyBox" instance=ExtResource("5_rich")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="InfoBaris" type="Label" parent="RightCard/Layout/Body/BodyScroll/BodyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+
+[node name="EvidenceBox" type="VBoxContainer" parent="RightCard/Layout/Body/BodyScroll/BodyBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="LogSection" type="VBoxContainer" parent="RightCard/Layout/Body/BodyScroll/BodyBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LogTitle" type="Label" parent="RightCard/Layout/Body/BodyScroll/BodyBox/LogSection"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+
+[node name="LogPanel" type="PanelContainer" parent="RightCard/Layout/Body/BodyScroll/BodyBox/LogSection"]
+layout_mode = 2
+theme_type_variation = &"PanelLog"
+
+[node name="LogRows" type="VBoxContainer" parent="RightCard/Layout/Body/BodyScroll/BodyBox/LogSection/LogPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="IstilahSection" type="VBoxContainer" parent="RightCard/Layout/Body/BodyScroll/BodyBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="IstilahTitle" type="Label" parent="RightCard/Layout/Body/BodyScroll/BodyBox/IstilahSection"]
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = "istilah di soal ini"
+
+[node name="IstilahFlow" type="HFlowContainer" parent="RightCard/Layout/Body/BodyScroll/BodyBox/IstilahSection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="ArtiLabel" type="Label" parent="RightCard/Layout/Body/BodyScroll/BodyBox/IstilahSection"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelSmall"
+text = "Apa artinya? Arahkan kursor ke istilah di atas atau tekan Tab untuk melihat arti singkatnya."
+autowrap_mode = 3
+
+[node name="TinjauLabel" type="Label" parent="RightCard/Layout/Body/BodyScroll/BodyBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+theme_override_colors/font_color = Color(0.9765, 0.451, 0.0863, 1)
+text = "[Tinjau SOC] jawaban bergantung konteks; perlu ditinjau praktisi SOC."
+autowrap_mode = 3
+
+[node name="BorderGreen" type="Panel" parent="RightCard"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border_green")
+
+[node name="BorderRed" type="Panel" parent="RightCard"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Border_red")
+
+[node name="SfxOk" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("3_ok")
+
+[node name="SfxBad" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("4_bad")
+
+[connection signal="minimum_size_changed" from="LeftPane/Box/StoryScroll/StoryBox" to="." method="_fit_story"]
+[connection signal="pressed" from="LeftPane/Box/QBox/ActionRow/ResetButton" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="LeftPane/Box/QBox/ActionRow/SubmitButton" to="." method="_on_submit_pressed"]
+[connection signal="pressed" from="LeftPane/Box/QBox/NextButton" to="." method="_on_next_pressed"]

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16181d"/><stop offset="1" stop-color="#0e0e10"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9c2" stop-opacity="0.22"/><stop offset="1" stop-color="#ffe9c2" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd9a0" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx="0.5" cy="0.4" r="0.8"><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<rect x="120" y="70" width="230" height="120" rx="6" fill="#1d2230" stroke="#2a3142" stroke-width="2" opacity="0.55"/>
+<line x1="134" y1="94.0" x2="306" y2="94.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="134" y1="118.0" x2="276" y2="118.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="134" y1="142.0" x2="336" y2="142.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="134" y1="166.0" x2="306" y2="166.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<rect x="420" y="60" width="170" height="110" rx="6" fill="#1d2230" stroke="#2a3142" stroke-width="2" opacity="0.55"/>
+<line x1="434" y1="82.0" x2="546" y2="82.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="434" y1="104.0" x2="516" y2="104.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="434" y1="126.0" x2="576" y2="126.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="434" y1="148.0" x2="546" y2="148.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<rect x="860" y="64" width="250" height="126" rx="6" fill="#1d2230" stroke="#2a3142" stroke-width="2" opacity="0.55"/>
+<line x1="874" y1="89.2" x2="1066" y2="89.2" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="874" y1="114.4" x2="1036" y2="114.4" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="874" y1="139.6" x2="1096" y2="139.6" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="874" y1="164.8" x2="1066" y2="164.8" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<rect x="1130" y="90" width="110" height="90" rx="6" fill="#1d2230" stroke="#2a3142" stroke-width="2" opacity="0.55"/>
+<line x1="1144" y1="108.0" x2="1196" y2="108.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="1144" y1="126.0" x2="1166" y2="126.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="1144" y1="144.0" x2="1226" y2="144.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<line x1="1144" y1="162.0" x2="1196" y2="162.0" stroke="#3a4560" stroke-width="2" opacity="0.5"/>
+<circle cx="640" cy="70" r="46" fill="#4f6b9a" opacity="0.10" stroke="#4f6b9a" stroke-width="2"/>
+<polygon points="590,170 690,170 1010,720 270,720" fill="url(#cone)"/>
+<line x1="640" y1="0" x2="640" y2="118" stroke="#3a3a3a" stroke-width="3"/>
+<path d="M604 150 Q604 112 640 112 Q676 112 676 150 Z" fill="#1f1f1f" stroke="#333" stroke-width="2"/>
+<ellipse cx="640" cy="166" rx="120" ry="60" fill="url(#glow)"/>
+<circle cx="640" cy="156" r="9" fill="#ffe6b8"/>
+<rect width="1280" height="720" fill="url(#vig)"/>
+</svg>

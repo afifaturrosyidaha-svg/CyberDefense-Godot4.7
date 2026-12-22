@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/result/result_fail.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="PackedScene" path="res://scenes/ui/story_panel.tscn" id="3_story"]
+[ext_resource type="Texture2D" path="res://assets/images/mentor_sad.png" id="4_mentor"]
+
+[node name="ResultFail" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Hasil shift"
+
+[node name="StoryPanel" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content" instance=ExtResource("3_story")]
+unique_name_in_owner = true
+layout_mode = 2
+headline = "Level belum lulus"
+story = "Kamu menjawab benar %d dari %d soal. Butuh minimal %d untuk lulus.\n\n[b]Kak Haechan:[/b] “Jangan menyerah. Baca ulang briefing, lalu coba lagi. Urutan soal dan opsi akan berubah, jadi pahami alasannya, bukan menghafal posisi.”"
+start_text = "Coba lagi"
+secondary_text = "Lihat briefing"
+tertiary_text = "Daftar level"
+avatar_texture = ExtResource("4_mentor")
+
+[connection signal="start_pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel" to="." method="_on_story_panel_start_pressed"]
+[connection signal="secondary_pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel" to="." method="_on_story_panel_secondary_pressed"]
+[connection signal="tertiary_pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel" to="." method="_on_story_panel_tertiary_pressed"]

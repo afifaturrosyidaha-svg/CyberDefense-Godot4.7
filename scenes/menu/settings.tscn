@@ -1,0 +1,203 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/settings.gd" id="1_set"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="Script" path="res://scenes/ui/glosarium_button.gd" id="3_glos"]
+[ext_resource type="Script" path="res://scenes/ui/esc_kembali.gd" id="4_esc"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx_correct.wav" id="5_sfx"]
+[ext_resource type="Script" path="res://scenes/menu/ikon_tema.gd" id="6_ikon"]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/popup_game.tscn" id="7_popup"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_tema"]
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_set")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Pengaturan"
+show_score = false
+
+[node name="Margin" type="MarginContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_bottom = 18
+
+[node name="Kotak" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="Judul" type="RichTextLabel" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+layout_mode = 2
+theme_type_variation = &"RichHero"
+bbcode_enabled = true
+text = "Pengaturan"
+fit_content = true
+scroll_active = false
+
+[node name="Kartu" type="PanelContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+custom_minimum_size = Vector2(1100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PanelLevel"
+
+[node name="Isi" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="BarisTema" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="LabelTema" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisTema"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tema tampilan"
+
+[node name="TemaTerang" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisTema"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 46)
+layout_mode = 2
+tooltip_text = "Terang"
+theme_type_variation = &"ButtonGhost"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tema")
+
+[node name="Ikon" type="Control" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisTema/TemaTerang"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_ikon")
+
+[node name="TemaGelap" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisTema"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 46)
+layout_mode = 2
+tooltip_text = "Gelap"
+theme_type_variation = &"ButtonGhost"
+toggle_mode = true
+button_group = SubResource("ButtonGroup_tema")
+
+[node name="Ikon" type="Control" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisTema/TemaGelap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("6_ikon")
+jenis = 1
+
+[node name="LabelMusik" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Musik latar"
+
+[node name="SliderMusik" type="HSlider" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+max_value = 100.0
+step = 1.0
+
+[node name="LabelSfx" type="Label" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Efek suara (benar / salah)"
+
+[node name="BarisSfx" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SliderSfx" type="HSlider" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisSfx"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 2
+max_value = 100.0
+step = 1.0
+
+[node name="TesBunyi" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisSfx"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+text = "Tes bunyi"
+
+[node name="Garis" type="HSeparator" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+layout_mode = 2
+
+[node name="Reset" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ButtonRed"
+text = "Reset Progres"
+
+[node name="Bawah" type="HBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak"]
+layout_mode = 2
+
+[node name="Kembali" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+text = "← Menu utama"
+
+[node name="Glosarium" type="Button" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+script = ExtResource("3_glos")
+
+[node name="Konfirmasi" parent="." instance=ExtResource("7_popup")]
+
+[node name="Info" parent="." instance=ExtResource("7_popup")]
+
+[node name="TimerSimpan" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
+
+[node name="SfxTes" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("5_sfx")
+
+[node name="EscKembali" type="Node" parent="."]
+script = ExtResource("4_esc")
+scene = "res://scenes/menu/main_menu.tscn"
+
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisSfx/TesBunyi" to="." method="_tes_bunyi"]
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Bawah/Kembali" to="." method="_kembali"]
+[connection signal="value_changed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/SliderMusik" to="." method="_berubah"]
+[connection signal="value_changed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisSfx/SliderSfx" to="." method="_berubah"]
+[connection signal="timeout" from="TimerSimpan" to="." method="_simpan"]
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisTema/TemaTerang" to="." method="_pilih_tema" binds= ["terang"]]
+[connection signal="pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/Margin/Kotak/Kartu/Isi/BarisTema/TemaGelap" to="." method="_pilih_tema" binds= ["gelap"]]

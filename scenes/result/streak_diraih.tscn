@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/result/streak_diraih.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+
+[node name="StreakDiraih" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Streak"
+
+[node name="Tengah" type="CenterContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Kotak" type="VBoxContainer" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content/Tengah"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10

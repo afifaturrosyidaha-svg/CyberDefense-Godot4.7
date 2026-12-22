@@ -1,0 +1,85 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://global/glosarium.gd" id="1_glos"]
+
+[node name="Glosarium" type="CanvasLayer"]
+layer = 80
+process_mode = 3
+script = ExtResource("1_glos")
+
+[node name="Akar" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Redup" type="ColorRect" parent="Akar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Tengah" type="CenterContainer" parent="Akar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Kartu" type="PanelContainer" parent="Akar/Tengah"]
+custom_minimum_size = Vector2(860, 560)
+layout_mode = 2
+theme_type_variation = &"PanelLevel"
+
+[node name="Kotak" type="VBoxContainer" parent="Akar/Tengah/Kartu"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Atas" type="HBoxContainer" parent="Akar/Tengah/Kartu/Kotak"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="Akar/Tengah/Kartu/Kotak/Atas"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"LabelRule"
+text = "Glosarium"
+
+[node name="Tutup" type="Button" parent="Akar/Tengah/Kartu/Kotak/Atas"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_type_variation = &"ButtonGhost"
+text = "Tutup"
+
+[node name="Cari" type="LineEdit" parent="Akar/Tengah/Kartu/Kotak"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+placeholder_text = "Cari istilah atau artinya…"
+clear_button_enabled = true
+
+[node name="Info" type="Label" parent="Akar/Tengah/Kartu/Kotak"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+
+[node name="Gulir" type="ScrollContainer" parent="Akar/Tengah/Kartu/Kotak"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Daftar" type="VBoxContainer" parent="Akar/Tengah/Kartu/Kotak/Gulir"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[connection signal="pressed" from="Akar/Tengah/Kartu/Kotak/Atas/Tutup" to="." method="tutup"]
+[connection signal="text_changed" from="Akar/Tengah/Kartu/Kotak/Cari" to="." method="_isi"]

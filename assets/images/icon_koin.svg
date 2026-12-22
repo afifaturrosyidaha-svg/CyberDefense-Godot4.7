@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="emas" x1="0.15" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="0.55" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#emas)" stroke="#92400e" stroke-width="3"/>
+  <circle cx="32" cy="32" r="22.5" fill="none" stroke="#b45309" stroke-width="2.5"/>
+  <polygon points="32.00,20.00 34.94,27.95 43.41,28.29 36.76,33.55 39.05,41.71 32.00,37.00 24.95,41.71 27.24,33.55 20.59,28.29 29.06,27.95" fill="#b45309" stroke="#92400e" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M14 24 A20 20 0 0 1 28 12" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+</svg>

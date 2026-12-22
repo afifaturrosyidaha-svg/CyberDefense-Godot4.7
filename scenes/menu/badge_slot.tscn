@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/badge_slot.gd" id="1_slot"]
+
+[node name="BadgeSlot" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 230)
+size_flags_horizontal = 3
+theme_type_variation = &"PanelBadgeSlot"
+script = ExtResource("1_slot")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Circle" type="PanelContainer" parent="Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PanelBadgeCircle"
+
+[node name="Glyph" type="Label" parent="Box/Circle"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelMuted"
+theme_override_font_sizes/font_size = 40
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gambar" type="TextureRect" parent="Box/Circle"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(160, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nama" type="Label" parent="Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+text = "Belum terbuka"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"LabelSmall"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Box"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+show_percentage = false

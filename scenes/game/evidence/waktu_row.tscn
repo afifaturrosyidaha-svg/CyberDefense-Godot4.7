@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[node name="WaktuRow" type="HBoxContainer"]
+theme_override_constants/separation = 6
+
+[node name="Waktu" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_type_variation = &"LabelLog"

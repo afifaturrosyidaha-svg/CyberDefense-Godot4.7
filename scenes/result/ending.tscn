@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/result/ending.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/window_frame.tscn" id="2_frame"]
+[ext_resource type="PackedScene" path="res://scenes/ui/story_panel.tscn" id="3_story"]
+[ext_resource type="Texture2D" path="res://assets/images/mentor_happy.png" id="4_mentor"]
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="WindowFrame" parent="." instance=ExtResource("2_frame")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+level_title = "Tamat"
+
+[node name="StoryPanel" parent="WindowFrame/Margin/Layout/Window/WindowBox/Content" instance=ExtResource("3_story")]
+unique_name_in_owner = true
+layout_mode = 2
+headline = "Meja Pertamamu Sudah Beres"
+story = "[b]Kak Haechan:[/b] “Selamat! Kamu sudah memegang empat meja kerja SOC SM Entertaiment: menyaring alert sebagai Tier 1, menelusuri insiden sebagai Tier 2, memimpin respons sebagai Incident Handler, dan berburu ancaman sebagai Threat Hunter.”\n\n[b]Kak Haechan:[/b] “Satu hal yang harus kamu ingat. SOC bukan soal satu orang paling jago. Tiap peran menutup celah peran lain, dan keputusan yang baik selalu punya alasan yang bisa dijelaskan.”\n\n[b]Kak Haechan:[/b] “Tim kita masih butuh orang di meja lain: rekayasa deteksi, intelijen ancaman, forensik, dan manajemen. Sampai jumpa di lanjutannya!”"
+start_text = "Kembali ke menu"
+start_scene = "res://scenes/menu/main_menu.tscn"
+secondary_text = "Lihat ringkasan level"
+avatar_texture = ExtResource("4_mentor")
+
+[connection signal="secondary_pressed" from="WindowFrame/Margin/Layout/Window/WindowBox/Content/StoryPanel" to="." method="_on_story_panel_secondary_pressed"]
